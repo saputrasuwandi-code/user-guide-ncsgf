@@ -14,7 +14,7 @@ body{margin:0;font-family:'Segoe UI',Arial,sans-serif;color:#eaf2fb;overflow:hid
 .clouds{position:fixed;left:0;right:0;top:0;height:60%;z-index:2;pointer-events:none;overflow:hidden}
 .cloud{position:absolute;background:radial-gradient(ellipse at 50% 55%,rgba(255,255,255,.95),rgba(255,255,255,.55) 45%,transparent 72%);border-radius:50%;filter:blur(2px);opacity:.85;animation:cloud linear infinite}
 @keyframes cloud{from{transform:translateX(-30vw)}to{transform:translateX(130vw)}}
-.wm{position:fixed;inset:0;z-index:2;pointer-events:none;opacity:.05;overflow:hidden}
+.wm{display:none}
 .wm b{position:absolute;white-space:nowrap;font-weight:800;font-size:22px;color:#fff;transform:rotate(-24deg)}
 .center{position:relative;z-index:3;height:100%;display:grid;place-items:center;padding:16px}
 .card{width:min(400px,93vw);background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);border-radius:22px;
@@ -35,7 +35,9 @@ body{margin:0;font-family:'Segoe UI',Arial,sans-serif;color:#eaf2fb;overflow:hid
 .foot{position:fixed;left:0;right:0;bottom:10px;z-index:3;text-align:center;font-size:10.5px;color:rgba(214,228,243,.8)}
 .foot a{color:#fff;cursor:pointer;text-decoration:underline}
 .terms{display:none;text-align:left}.terms h3{text-align:center;margin:2px 0 8px;font-size:15px;color:#fff}
-.tbox{max-height:200px;overflow:auto;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:12px;padding:12px 14px;font-size:12px;line-height:1.6}.tbox b{color:#ffd98a}
+.tgl{width:100%;display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);color:#eaf2fb;font:600 12.5px 'Segoe UI',Arial,sans-serif;padding:9px 12px;border-radius:12px}
+.tgl:hover{background:rgba(255,255,255,.16)}.tgl span{transition:.2s;font-size:11px}
+.tbox{max-height:190px;overflow:auto;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:12px;padding:12px 14px;font-size:12px;line-height:1.6;margin-top:8px}.tbox b{color:#ffd98a}
 .modal{display:none;position:fixed;inset:0;z-index:9;background:rgba(4,15,28,.75);place-items:center;padding:18px}
 .modal .mc{max-width:520px;width:100%;background:#0e2947;border:1px solid rgba(255,255,255,.2);border-radius:16px;padding:22px 24px;max-height:80vh;overflow:auto}
 .modal .x{float:right;cursor:pointer;font-size:20px;color:#cfe0f2}
@@ -55,7 +57,8 @@ body{margin:0;font-family:'Segoe UI',Arial,sans-serif;color:#eaf2fb;overflow:hid
   </form>
  </div>
  <div id="terms" class="terms">
-  <h3>Syarat Penggunaan</h3><div class="tbox" id="tb"></div>
+  <button type="button" class="tgl" id="tgl">🔒 Syarat Penggunaan <span id="tgi">▸</span></button>
+  <div class="tbox" id="tb" style="display:none"></div>
   <button class="btn go" id="openb" style="margin-top:14px">Setuju &amp; Buka Panduan &rarr;</button>
   <button class="btn sec" id="findb">Lapor / Lihat Finding</button>
   <p class="hi" id="who" style="text-align:center;margin:12px 0 0"></p>
@@ -81,6 +84,7 @@ document.getElementById('pf').addEventListener('submit',function(){
  if(okE&&okP){localStorage.setItem('nexa_tester',em);er.textContent='';log('login');toTerms()}
  else{er.textContent=!okE?'Email tidak terdaftar. Hubungi admin materi.':'Kata sandi salah.';card.classList.remove('shake');void card.offsetWidth;card.classList.add('shake')}
 });
+(function(){var t=document.getElementById('tgl'),b=document.getElementById('tb'),i=document.getElementById('tgi');if(t)t.onclick=function(){var open=b.style.display!=='none';b.style.display=open?'none':'block';i.textContent=open?'▸':'▾'}})();
 document.getElementById('openb').addEventListener('click',function(){window.open(CONFIG.GUIDE_URL,'_blank','noopener')});
 document.getElementById('findb').addEventListener('click',function(){location.href=CONFIG.FINDING_URL});
 var tm=document.getElementById('tmodal');document.getElementById('tlink').onclick=function(){tm.style.display='grid'};document.getElementById('mx').onclick=function(){tm.style.display='none'};tm.addEventListener('click',function(e){if(e.target===tm)tm.style.display='none'});

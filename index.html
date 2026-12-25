@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<!-- ============================================================
+  Portal User Guide Interaktif SIT NCSGF
+  Hak Cipta (c) 2026 Saputra Suwandi (Berca) — PT Jamkrida Jakarta (Perseroda) . Seluruh hak dilindungi.
+  Dilarang menyalin, menggandakan, mendistribusikan, merekayasa-balik,
+  atau membuat karya turunan dari halaman ini maupun materi User Guide
+  yang ditautkan, tanpa izin tertulis dari pemilik.
+  Tanda keaslian (fingerprint): cb18ec00b8610684fa451ae676b0d76c
+============================================================ -->
+<html lang="id">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<meta name="robots" content="noindex,nofollow,noarchive"/>
+<meta name="author" content="Saputra Suwandi (Berca) — PT Jamkrida Jakarta (Perseroda)"/>
+<meta name="copyright" content="(c) 2026 Saputra Suwandi (Berca) — PT Jamkrida Jakarta (Perseroda)"/>
+<title>Portal User Guide Interaktif — NCSGF</title>
+<style>
+:root{--bl:#0b2a4a;--bl2:#124a7e;--ac:#f6a81c;--bg:#eef3f8}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Segoe UI',Arial,sans-serif;color:#0b2a4a;background:radial-gradient(1200px 600px at 50% -10%,#dcecfb,var(--bg))}
+.wm{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;opacity:.05}
+.wm b{position:absolute;white-space:nowrap;font-weight:800;font-size:26px;color:#0b2a4a;transform:rotate(-24deg)}
+.wrap{position:relative;z-index:1;max-width:760px;margin:0 auto;padding:40px 20px 60px}
+.card{background:#fff;border:1px solid #d6e3f0;border-radius:18px;box-shadow:0 18px 50px rgba(11,42,74,.14);overflow:hidden}
+.hd{background:linear-gradient(135deg,var(--bl),var(--bl2));color:#fff;padding:26px 30px}
+.hd .lg{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:.3px}
+.hd .lg i{width:34px;height:34px;border-radius:9px;background:var(--ac);display:grid;place-items:center;color:#0b2a4a;font-size:18px}
+.hd h1{margin:14px 0 4px;font-size:21px}
+.hd p{margin:0;opacity:.85;font-size:13px}
+.bd{padding:26px 30px}
+.lock{text-align:center}
+.lock .ic{width:64px;height:64px;border-radius:50%;background:#eaf2fb;display:grid;place-items:center;margin:4px auto 14px;font-size:30px}
+.lock input{width:100%;max-width:320px;padding:12px 14px;font-size:16px;text-align:center;border:1.6px solid #c4d5e6;border-radius:11px;letter-spacing:1px}
+.lock input:focus{outline:none;border-color:var(--bl2);box-shadow:0 0 0 3px rgba(18,74,126,.15)}
+.btn{display:inline-block;border:0;cursor:pointer;background:var(--bl);color:#fff;font-weight:700;font-size:15px;padding:12px 26px;border-radius:11px;transition:.15s}
+.btn:hover{background:var(--bl2)}
+.btn:disabled{background:#9fb3c6;cursor:not-allowed}
+.btn.go{background:#1a7f44}.btn.go:hover{background:#15673a}
+.err{color:#c0392b;font-size:13px;min-height:18px;margin:10px 0 0}
+.muted{color:#5b7088;font-size:12.5px;line-height:1.6}
+.terms{display:none}
+.terms h2{font-size:16px;margin:0 0 10px}
+.tbox{max-height:230px;overflow:auto;border:1px solid #dbe6f1;border-radius:12px;padding:14px 16px;background:#fbfdff;font-size:13px;line-height:1.65}
+.tbox h3{font-size:13.5px;margin:12px 0 4px;color:var(--bl2)}
+.tbox ol{margin:6px 0;padding-left:20px}.tbox li{margin:4px 0}
+.agree{display:flex;align-items:flex-start;gap:10px;margin:16px 0;font-size:13.5px}
+.agree input{margin-top:3px;width:18px;height:18px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:8px;flex-wrap:wrap}
+.ft{text-align:center;font-size:11.5px;color:#7a8ea3;margin-top:22px;line-height:1.7}
+.badge{display:inline-block;background:#eaf2fb;color:var(--bl2);border-radius:20px;padding:3px 10px;font-size:11px;font-weight:700;margin-bottom:8px}
+</style>
+</head>
+<body data-fp="cb18ec00b8610684fa451ae676b0d76c">
+<div class="wm" aria-hidden="true"></div>
+<div class="wrap">
+ <div class="card">
+  <div class="hd">
+   <div class="lg"><i>&#128274;</i><span>PT JAMKRIDA JAKARTA &times; BERCA</span></div>
+   <h1>Portal User Guide Interaktif &mdash; SIT NCSGF</h1>
+   <p>Akses internal &middot; Materi pelatihan rahasia &middot; Dilarang digandakan</p>
+  </div>
+  <div class="bd">
+   <!-- GERBANG PASSCODE -->
+   <div id="lock" class="lock">
+    <div class="ic">&#128273;</div>
+    <div class="badge">AKSES TERBATAS</div>
+    <p class="muted" style="margin:0 0 14px">Masukkan kata sandi akses untuk membuka panduan. Kata sandi diberikan oleh pemilik materi.</p>
+    <form id="pf" autocomplete="off" onsubmit="return false">
+     <input id="pc" type="password" placeholder="Kata sandi akses" autocomplete="off" spellcheck="false"/>
+     <div class="err" id="er"></div>
+     <div style="margin-top:14px"><button class="btn" id="unb" type="submit">Buka</button></div>
+    </form>
+   </div>
+   <!-- SYARAT PENGGUNAAN -->
+   <div id="terms" class="terms">
+    <div class="badge">LANGKAH TERAKHIR</div>
+    <h2>Syarat Penggunaan &amp; Pernyataan Hak Cipta</h2>
+    <div class="tbox">
+     <p>User Guide Interaktif SIT NCSGF beserta seluruh kode, rancangan, ide, alur, animasi, dan fiturnya adalah karya dan hak cipta <b>Saputra Suwandi (Berca) — PT Jamkrida Jakarta (Perseroda)</b>, dibuat untuk keperluan implementasi aplikasi penjaminan Jamkrida.</p>
+     <h3>Yang boleh</h3>
+     <ol>
+      <li>Membuka dan mempelajari panduan ini untuk pelatihan dan penggunaan internal.</li>
+     </ol>
+     <h3>Yang dilarang tanpa izin tertulis pemilik</h3>
+     <ol>
+      <li>Menyalin, mengunduh massal, menggandakan, atau menyebarluaskan berkas panduan maupun kodenya.</li>
+      <li>Merekayasa-balik, mengambil, atau menggunakan kembali kode, ide, fungsi, atau fitur untuk produk/keperluan lain.</li>
+      <li>Membuat karya turunan, atau membagikan tautan/akses ke pihak yang tidak berwenang.</li>
+      <li>Menghapus tanda hak cipta, watermark, atau tanda keaslian.</li>
+     </ol>
+     <p class="muted">Materi ini membawa tanda keaslian tersembunyi yang unik untuk mengidentifikasi sumber salinan bila ditemukan di luar kanal resmi. Pelanggaran dapat ditindaklanjuti sesuai ketentuan hukum yang berlaku dan perjanjian proyek.</p>
+    </div>
+    <label class="agree"><input id="ag" type="checkbox" checked/><span>Saya telah membaca dan menyetujui Syarat Penggunaan di atas, dan akan memakai panduan ini hanya untuk keperluan internal yang berwenang.</span></label>
+    <div class="row">
+     <span class="muted">Fingerprint: <code>cb18ec00b8610684fa451ae676b0d76c</code></span>
+     <button class="btn go" id="openb">Buka Panduan &rarr;</button>
+    </div>
+   </div>
+  </div>
+ </div>
+ <div class="ft">
+  &copy; 2026 Saputra Suwandi (Berca) — PT Jamkrida Jakarta (Perseroda). Seluruh hak dilindungi.<br/>
+  Dokumen internal &amp; rahasia. Dilarang menyalin atau mendistribusikan tanpa izin tertulis.
+ </div>
+</div>
+<script>
+/* ===================== KONFIGURASI (ubah bagian ini) ===================== */
+var CONFIG={
+  // Lokasi/URL guide yang sudah di-ekstrak di web internal (BUKAN file .zip).
+  // Jika portal diletakkan satu folder di atas folder guide, biarkan path relatif ini.
+  GUIDE_URL:"guide/User_Guide_Interaktif_V001.html",
+  BUKA_DI_TAB_BARU:true,
+  // Gerbang passcode. Set false bila sudah cukup diamankan login intranet.
+  AKTIFKAN_PASSCODE:true,
+  // Hanya SHA-256 dari kata sandi yang disimpan di sini — kata sandi aslinya TIDAK ada di berkas ini.
+  PASSCODE_HASH:"dcf0970fe1c283db1839799ba38e14b0a01a26202c2a9b5c4f2fe48dc521b733",
+  FINGERPRINT:"cb18ec00b8610684fa451ae676b0d76c"
+};
+/* ======================================================================== */
+// tanda keaslian (tidak terlihat pengguna)
+try{document.documentElement.dataset.fp=CONFIG.FINGERPRINT;console.log("%cMateri resmi NCSGF — fingerprint "+CONFIG.FINGERPRINT+" — (c) 2026 Saputra Suwandi (Berca) — PT Jamkrida Jakarta (Perseroda)","color:#0b2a4a");}catch(e){}
+// watermark berulang
+(function(){var w=document.querySelector('.wm'),s='';for(var i=0;i<22;i++){s+='<b style="top:'+(i*6-5)+'%;left:'+((i%3)*34-8)+'%">RAHASIA \u00b7 BERCA \u00d7 JAMKRIDA \u00b7 DILARANG MENYALIN</b>'}w.innerHTML=s})();
+// SHA-256 ringkas (ASCII) — jalan di http maupun https
+function sha256(ascii){function r(v,a){return(v>>>a)|(v<<(32-a))}var mp=Math.pow,mw=mp(2,32),res='',words=[],abl=ascii.length*8,i,j;var h=sha256.h=sha256.h||[],k=sha256.k=sha256.k||[],pc=k.length,comp={};for(var c=2;pc<64;c++){if(!comp[c]){for(i=0;i<313;i+=c)comp[i]=c;h[pc]=(mp(c,.5)*mw)|0;k[pc++]=(mp(c,1/3)*mw)|0}}ascii+='\x80';while(ascii.length%64-56)ascii+='\x00';for(i=0;i<ascii.length;i++){j=ascii.charCodeAt(i);if(j>>8)return'';words[i>>2]|=j<<((3-i)%4)*8}words[words.length]=(abl/mw)|0;words[words.length]=abl;for(j=0;j<words.length;){var w=words.slice(j,j+=16),oh=h;h=h.slice(0,8);for(i=0;i<64;i++){var w15=w[i-15],w2=w[i-2],a=h[0],e=h[4],t1=h[7]+(r(e,6)^r(e,11)^r(e,25))+((e&h[5])^((~e)&h[6]))+k[i]+(w[i]=i<16?w[i]:(w[i-16]+(r(w15,7)^r(w15,18)^(w15>>>3))+w[i-7]+(r(w2,17)^r(w2,19)^(w2>>>10)))|0),t2=(r(a,2)^r(a,13)^r(a,22))+((a&h[1])^(a&h[2])^(h[1]&h[2]));h=[(t1+t2)|0].concat(h);h[4]=(h[4]+t1)|0}for(i=0;i<8;i++)h[i]=(h[i]+oh[i])|0}for(i=0;i<8;i++)for(j=3;j+1;j--){var b=(h[i]>>(j*8))&255;res+=((b<16)?0:'')+b.toString(16)}return res}
+var lock=document.getElementById('lock'),terms=document.getElementById('terms');
+function toTerms(){lock.style.display='none';terms.style.display='block'}
+if(!CONFIG.AKTIFKAN_PASSCODE){toTerms()}
+document.getElementById('pf').addEventListener('submit',function(){
+  var v=document.getElementById('pc').value||'',er=document.getElementById('er');
+  if(sha256(v)===CONFIG.PASSCODE_HASH){er.textContent='';toTerms()}
+  else{er.textContent='Kata sandi salah. Hubungi pemilik materi bila lupa.';document.getElementById('pc').select()}
+});
+document.getElementById('ag').addEventListener('change',function(e){document.getElementById('openb').disabled=!e.target.checked});
+document.getElementById('openb').addEventListener('click',function(){
+  if(CONFIG.BUKA_DI_TAB_BARU){window.open(CONFIG.GUIDE_URL,'_blank','noopener')}else{location.href=CONFIG.GUIDE_URL}
+});
+</script>
+</body>
+</html>

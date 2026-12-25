@@ -1,139 +1,87 @@
 <!DOCTYPE html>
-<!-- ============================================================
-  Portal User Guide Interaktif SIT NCSGF
-  Hak Cipta (c) 2026 Saputra Suwandi (Berca) - PT Jamkrida Jakarta (Perseroda). Seluruh hak dilindungi.
-  Dilarang menyalin, menggandakan, merekayasa-balik, atau membuat karya turunan
-  dari halaman ini maupun materi User Guide yang ditautkan, tanpa izin tertulis pemilik.
-  Tanda keaslian (fingerprint): cb18ec00b8610684fa451ae676b0d76c
-============================================================ -->
-<html lang="id">
-<head>
-<meta charset="utf-8"/>
-<meta name="viewport" content="width=device-width,initial-scale=1"/>
-<meta name="robots" content="noindex,nofollow,noarchive"/>
-<meta name="author" content="Saputra Suwandi (Berca) - PT Jamkrida Jakarta (Perseroda)"/>
-<meta name="copyright" content="(c) 2026 Saputra Suwandi (Berca) - PT Jamkrida Jakarta (Perseroda)"/>
-<title>Masuk — Panduan Interaktif</title>
+<!-- Portal Panduan Interaktif NCSGF - (c) 2026 Berca x PT Jamkrida Jakarta. Hak cipta dilindungi. Dilarang menyalin. FP:cb18ec00b8610684fa451ae676b0d76c -->
+<html lang="id"><head>
+<meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<meta name="robots" content="noindex,nofollow"/>
+<title>Masuk &mdash; Panduan Interaktif NCSGF</title>
 <style>
 :root{--bl:#0b2a4a;--bl2:#15568f;--ac:#f6a81c}
-*{box-sizing:border-box}
-html,body{height:100%}
-body{margin:0;font-family:'Segoe UI',Arial,sans-serif;color:#eaf2fb;overflow:hidden;background:#071d33}
-/* latar bergerak (emulasi video Jamkrida) */
-.bg{position:fixed;inset:0;z-index:0;background:linear-gradient(160deg,#061a2e,#0b2a4a 45%,#0e3a5c)}
-.bg,.blob{overflow:hidden}
-.blob{position:absolute;border-radius:50%;filter:blur(60px);opacity:.55;will-change:transform}
-.b1{width:48vw;height:48vw;left:-10vw;top:-12vw;background:radial-gradient(circle at 30% 30%,#1c6fc0,transparent 70%);animation:drift 18s ease-in-out infinite}
-.b2{width:42vw;height:42vw;right:-8vw;top:8vh;background:radial-gradient(circle at 50% 50%,#f6a81c,transparent 68%);opacity:.32;animation:drift 22s ease-in-out infinite reverse}
-.b3{width:50vw;height:50vw;left:18vw;bottom:-22vw;background:radial-gradient(circle at 50% 50%,#0f8a7e,transparent 70%);opacity:.38;animation:drift 26s ease-in-out infinite}
-@keyframes drift{0%{transform:translate(0,0) scale(1)}33%{transform:translate(6vw,-4vh) scale(1.12)}66%{transform:translate(-5vw,3vh) scale(.95)}100%{transform:translate(0,0) scale(1)}}
-/* partikel mengambang */
-.dots{position:fixed;inset:0;z-index:0;pointer-events:none}
-.dots i{position:absolute;bottom:-12px;width:7px;height:7px;border-radius:50%;background:rgba(246,168,28,.7);box-shadow:0 0 10px rgba(246,168,28,.6);animation:rise linear infinite}
-@keyframes rise{0%{transform:translateY(0);opacity:0}10%{opacity:.9}100%{transform:translateY(-110vh);opacity:0}}
-/* kartu kaca */
-.center{position:relative;z-index:2;height:100%;display:grid;place-items:center;padding:18px}
-.card{width:min(410px,92vw);background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.28);border-radius:22px;
- backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:0 24px 70px rgba(0,0,0,.45);padding:40px 34px 28px;text-align:center;
- animation:in .7s cubic-bezier(.2,.8,.2,1) both}
-@keyframes in{from{opacity:0;transform:translateY(18px) scale(.97)}to{opacity:1;transform:none}}
-.logo{width:72px;height:72px;margin:0 auto 18px;border-radius:20px;background:linear-gradient(145deg,#ffb52e,#f6900c);display:grid;place-items:center;
- box-shadow:0 10px 26px rgba(246,144,12,.45);animation:bob 3.4s ease-in-out infinite}
-@keyframes bob{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-9px) rotate(4deg)}}
-.logo svg{width:38px;height:38px}
-.h{font-size:19px;font-weight:800;margin:0 0 4px;color:#fff;letter-spacing:.2px}
-.s{font-size:13px;color:#cfe0f2;margin:0 0 22px}
-.f{position:relative;margin:0 0 6px}
-.f input{width:100%;padding:14px 16px;font-size:16px;text-align:center;border-radius:13px;border:1.6px solid rgba(255,255,255,.35);
- background:rgba(255,255,255,.14);color:#fff;letter-spacing:1px;transition:.18s}
-.f input::placeholder{color:#b9cde2}
-.f input:focus{outline:none;border-color:var(--ac);background:rgba(255,255,255,.2);box-shadow:0 0 0 4px rgba(246,168,28,.22)}
-.btn{margin-top:14px;width:100%;border:0;cursor:pointer;background:var(--bl);color:#fff;font-weight:800;font-size:16px;padding:14px;border-radius:13px;
- letter-spacing:.3px;transition:.15s;box-shadow:0 8px 20px rgba(0,0,0,.3)}
-.btn:hover{background:var(--bl2);transform:translateY(-1px)}
-.btn:active{transform:translateY(0)}
-.btn.go{background:linear-gradient(145deg,#1a7f44,#13693a)}
-.err{min-height:18px;color:#ffd0cb;font-size:12.5px;margin:10px 2px 0;transition:.2s}
-.shake{animation:shake .4s}
+*{box-sizing:border-box}html,body{height:100%}
+body{margin:0;font-family:'Segoe UI',Arial,sans-serif;color:#eaf2fb;overflow:hidden}
+.bg{position:fixed;inset:0;z-index:0;background:linear-gradient(180deg,#a9d3f0 0%,#cfe6f6 32%,#0b2a4a 100%)}
+.city{position:fixed;left:0;right:0;bottom:0;height:62%;z-index:1;background:url(bg_city.jpg) center bottom/cover no-repeat}
+.scrim{position:fixed;inset:0;z-index:2;background:linear-gradient(180deg,rgba(9,28,46,.18),rgba(9,28,46,.42) 60%,rgba(9,28,46,.72))}
+.clouds{position:fixed;left:0;right:0;top:0;height:60%;z-index:2;pointer-events:none;overflow:hidden}
+.cloud{position:absolute;background:radial-gradient(ellipse at 50% 55%,rgba(255,255,255,.95),rgba(255,255,255,.55) 45%,transparent 72%);border-radius:50%;filter:blur(2px);opacity:.85;animation:cloud linear infinite}
+@keyframes cloud{from{transform:translateX(-30vw)}to{transform:translateX(130vw)}}
+.wm{position:fixed;inset:0;z-index:2;pointer-events:none;opacity:.05;overflow:hidden}
+.wm b{position:absolute;white-space:nowrap;font-weight:800;font-size:22px;color:#fff;transform:rotate(-24deg)}
+.center{position:relative;z-index:3;height:100%;display:grid;place-items:center;padding:16px}
+.card{width:min(400px,93vw);background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);border-radius:22px;
+ backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:0 26px 70px rgba(0,0,0,.5);padding:34px 30px 24px;text-align:center;animation:in .7s cubic-bezier(.2,.8,.2,1) both}
+@keyframes in{from{opacity:0;transform:translateY(16px) scale(.97)}to{opacity:1;transform:none}}
+.logo{width:66px;height:66px;margin:0 auto 14px;border-radius:19px;background:linear-gradient(145deg,#ffb52e,#f6900c);display:grid;place-items:center;box-shadow:0 10px 26px rgba(246,144,12,.5);animation:bob 3.4s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-8px) rotate(4deg)}}
+.logo svg{width:34px;height:34px}
+.h{font-size:19px;font-weight:800;margin:0 0 3px;color:#fff}.s{font-size:12.5px;color:#d7e6f5;margin:0 0 18px}
+.f{margin:0 0 11px;text-align:left}
+.f label{display:block;font-size:11.5px;color:#cfe0f2;margin:0 0 4px;padding-left:4px}
+.f input{width:100%;padding:12px 14px;font-size:15px;border-radius:12px;border:1.5px solid rgba(255,255,255,.4);background:rgba(255,255,255,.16);color:#fff;transition:.15s}
+.f input::placeholder{color:#bcd2e6}.f input:focus{outline:none;border-color:var(--ac);background:rgba(255,255,255,.24);box-shadow:0 0 0 4px rgba(246,168,28,.22)}
+.btn{margin-top:8px;width:100%;border:0;cursor:pointer;background:var(--bl);color:#fff;font-weight:800;font-size:15.5px;padding:13px;border-radius:12px;transition:.15s;box-shadow:0 8px 20px rgba(0,0,0,.35)}
+.btn:hover{background:var(--bl2);transform:translateY(-1px)}.btn.go{background:linear-gradient(145deg,#1a7f44,#13693a)}.btn.sec{background:rgba(255,255,255,.18);margin-top:9px}
+.err{min-height:17px;color:#ffd0cb;font-size:12px;margin:8px 2px 0}.shake{animation:shake .4s}
 @keyframes shake{0%,100%{transform:translateX(0)}20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
-.foot{position:fixed;left:0;right:0;bottom:12px;z-index:2;text-align:center;font-size:11px;color:rgba(214,228,243,.7)}
-.foot a{color:rgba(214,228,243,.95);cursor:pointer;text-decoration:underline}
-/* layar syarat (muncul setelah kata sandi benar) */
-.terms{display:none;text-align:left}
-.terms h3{margin:2px 0 8px;font-size:15px;color:#fff;text-align:center}
-.tbox{max-height:210px;overflow:auto;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);border-radius:12px;padding:12px 14px;font-size:12.5px;line-height:1.6;color:#eaf2fb}
-.tbox b{color:#ffd98a}
-/* modal syarat dari footer */
-.modal{display:none;position:fixed;inset:0;z-index:5;background:rgba(4,15,28,.72);place-items:center;padding:18px}
-.modal .mc{max-width:520px;width:100%;background:#0e2947;border:1px solid rgba(255,255,255,.2);border-radius:16px;padding:22px 24px;color:#eaf2fb;max-height:80vh;overflow:auto}
-.modal h2{margin:0 0 10px;font-size:16px;color:#fff}
-.modal .x{float:right;cursor:pointer;color:#cfe0f2;font-size:20px;line-height:1}
-.wm{position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.045;overflow:hidden}
-.wm b{position:absolute;white-space:nowrap;font-weight:800;font-size:24px;color:#fff;transform:rotate(-24deg)}
-</style>
-</head>
+.foot{position:fixed;left:0;right:0;bottom:10px;z-index:3;text-align:center;font-size:10.5px;color:rgba(214,228,243,.8)}
+.foot a{color:#fff;cursor:pointer;text-decoration:underline}
+.terms{display:none;text-align:left}.terms h3{text-align:center;margin:2px 0 8px;font-size:15px;color:#fff}
+.tbox{max-height:200px;overflow:auto;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:12px;padding:12px 14px;font-size:12px;line-height:1.6}.tbox b{color:#ffd98a}
+.modal{display:none;position:fixed;inset:0;z-index:9;background:rgba(4,15,28,.75);place-items:center;padding:18px}
+.modal .mc{max-width:520px;width:100%;background:#0e2947;border:1px solid rgba(255,255,255,.2);border-radius:16px;padding:22px 24px;max-height:80vh;overflow:auto}
+.modal .x{float:right;cursor:pointer;font-size:20px;color:#cfe0f2}
+.hi{font-size:12px;color:#d7e6f5}
+</style></head>
 <body data-fp="cb18ec00b8610684fa451ae676b0d76c">
-<div class="bg"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div></div>
-<div class="wm" aria-hidden="true"></div>
-<div class="dots" id="dots" aria-hidden="true"></div>
-
-<div class="center">
- <div class="card">
-  <!-- LAYAR KATA SANDI -->
-  <div id="lock">
-   <div class="logo"><svg viewBox="0 0 24 24" fill="none"><path d="M7 10V7a5 5 0 0110 0v3" stroke="#0b2a4a" stroke-width="2.1" stroke-linecap="round"/><rect x="4.5" y="10" width="15" height="10.5" rx="3" fill="#0b2a4a"/><circle cx="12" cy="15" r="1.7" fill="#ffb52e"/><rect x="11.1" y="15.4" width="1.8" height="3.1" rx=".9" fill="#ffb52e"/></svg></div>
-   <p class="h">Panduan Interaktif</p>
-   <p class="s">Masukkan kata sandi akses untuk masuk</p>
-   <form id="pf" autocomplete="off" onsubmit="return false">
-    <div class="f"><input id="pc" type="password" placeholder="Kata sandi akses" autocomplete="off" spellcheck="false"/></div>
-    <div class="err" id="er"></div>
-    <button class="btn" id="unb" type="submit">Masuk</button>
-   </form>
-  </div>
-  <!-- LAYAR SYARAT -->
-  <div id="terms" class="terms">
-   <div class="logo" style="animation:none"><svg viewBox="0 0 24 24" fill="none"><path d="M5 4h11l3 3v13H5z" fill="#0b2a4a"/><path d="M8 11h8M8 14h8M8 8h5" stroke="#ffb52e" stroke-width="1.5" stroke-linecap="round"/></svg></div>
-   <h3>Syarat Penggunaan</h3>
-   <div class="tbox" id="tb"></div>
-   <button class="btn go" id="openb" style="margin-top:16px">Setuju &amp; Buka Panduan &rarr;</button>
-  </div>
+<div class="bg"></div><div class="city"></div><div class="clouds" id="clouds"></div><div class="scrim"></div><div class="wm" aria-hidden="true"></div>
+<div class="center"><div class="card">
+ <div id="lock">
+  <div class="logo"><svg viewBox="0 0 24 24" fill="none"><path d="M7 10V7a5 5 0 0110 0v3" stroke="#0b2a4a" stroke-width="2.1" stroke-linecap="round"/><rect x="4.5" y="10" width="15" height="10.5" rx="3" fill="#0b2a4a"/><circle cx="12" cy="15" r="1.7" fill="#ffb52e"/><rect x="11.1" y="15.4" width="1.8" height="3.1" rx=".9" fill="#ffb52e"/></svg></div>
+  <p class="h">Panduan Interaktif NCSGF</p><p class="s">Masuk dengan email tim &amp; kata sandi</p>
+  <form id="pf" autocomplete="off" onsubmit="return false">
+   <div class="f"><label>Email</label><input id="em" type="email" placeholder="nama@berca.co.id" autocomplete="off" spellcheck="false"/></div>
+   <div class="f"><label>Kata sandi</label><input id="pw" type="password" placeholder="Kata sandi akses" autocomplete="off"/></div>
+   <div class="err" id="er"></div>
+   <button class="btn" id="unb" type="submit">Masuk</button>
+  </form>
  </div>
-</div>
-
-<div class="foot">&copy; 2026 Berca &times; Jamkrida &middot; Dilarang menyalin &middot; <a id="tlink">Syarat Penggunaan</a></div>
-
-<div class="modal" id="tmodal"><div class="mc"><span class="x" id="mx">&times;</span><h2>Syarat Penggunaan &amp; Hak Cipta</h2><div id="tb2"></div></div></div>
-
+ <div id="terms" class="terms">
+  <h3>Syarat Penggunaan</h3><div class="tbox" id="tb"></div>
+  <button class="btn go" id="openb" style="margin-top:14px">Setuju &amp; Buka Panduan &rarr;</button>
+  <button class="btn sec" id="findb">Lapor / Lihat Finding</button>
+  <p class="hi" id="who" style="text-align:center;margin:12px 0 0"></p>
+ </div>
+</div></div>
+<div class="foot">&copy; 2026 Berca &times; Jamkrida &middot; Internal &middot; Dilarang menyalin &middot; <a id="tlink">Syarat Penggunaan</a></div>
+<div class="modal" id="tmodal"><div class="mc"><span class="x" id="mx">&times;</span><h2 style="margin:0 0 10px;font-size:16px;color:#fff">Syarat Penggunaan &amp; Hak Cipta</h2><div id="tb2" style="font-size:13px;line-height:1.6"></div></div></div>
 <script>
-var CONFIG={
-  GUIDE_URL:"guide/User_Guide_Interaktif_V001.html",
-  BUKA_DI_TAB_BARU:true,
-  AKTIFKAN_PASSCODE:true,
-  PASSCODE_HASH:"dcf0970fe1c283db1839799ba38e14b0a01a26202c2a9b5c4f2fe48dc521b733",
-  FINGERPRINT:"cb18ec00b8610684fa451ae676b0d76c"
-};
-var TERMS='User Guide Interaktif SIT NCSGF beserta seluruh kode, rancangan, ide, alur, animasi, dan fiturnya adalah karya dan hak cipta <b>Saputra Suwandi (Berca) - PT Jamkrida Jakarta (Perseroda)</b>, untuk keperluan internal.<br><br><b>Dilarang tanpa izin tertulis:</b> menyalin/menggandakan/menyebarluaskan berkas maupun kode; merekayasa-balik atau memakai ulang kode, ide, fungsi, atau fitur untuk keperluan lain; membuat karya turunan; membagikan akses ke pihak tak berwenang; menghapus tanda hak cipta/watermark/tanda keaslian. Materi membawa tanda keaslian tersembunyi ('+CONFIG.FINGERPRINT+'). Pelanggaran dapat ditindaklanjuti sesuai ketentuan hukum dan perjanjian proyek.';
-try{document.documentElement.dataset.fp=CONFIG.FINGERPRINT;console.log("%cMateri resmi NCSGF - fingerprint "+CONFIG.FINGERPRINT+" - (c) 2026 Berca/Jamkrida","color:#9cf")}catch(e){}
-(function(){var w=document.querySelector('.wm'),s='';for(var i=0;i<20;i++){s+='<b style="top:'+(i*6-4)+'%;left:'+((i%3)*34-6)+'%">RAHASIA · BERCA × JAMKRIDA · DILARANG MENYALIN</b>'}w.innerHTML=s})();
-(function(){var d=document.getElementById('dots'),s='';for(var i=0;i<14;i++){var l=Math.random()*100,du=7+Math.random()*9,de=-Math.random()*12,sz=4+Math.random()*5;s+='<i style="left:'+l+'%;width:'+sz+'px;height:'+sz+'px;animation-duration:'+du+'s;animation-delay:'+de+'s"></i>'}d.innerHTML=s})();
-document.getElementById('tb').innerHTML=TERMS; document.getElementById('tb2').innerHTML=TERMS;
-// SHA-256 ringkas (ASCII) - jalan di http & https
+var CONFIG={GUIDE_URL:"guide/User_Guide_Interaktif_V001.html",FINDING_URL:"finding.html",ENDPOINT:"",FP:"cb18ec00b8610684fa451ae676b0d76c",
+ EMAILS:["726be06da21dd682ebf326f9d26fb744f190bb55ff518730b03d33be609f88a5", "692b32b4c4be4792db77dcc364d92ec4e657c07ee89281d473447a20f377c6f8", "bc085a077034331024a6acba37457238e57d801f540bb488453d37facdaf2256", "889707617c61b436155aedf3691bb2a6787f8a27ae60df9f5fa09391ea6651ae", "83db115116f7485666805230040a9c4862de622cfd5d89e991e515fa63167109", "3a5e11bcd64367fd8c805f9848f5e4b74e87327110540e1e6284c2d0ec898c71", "c282351565ab736d540a9923d794a57932937709c5f9ed0b18df53c4e719ac0e"], PASS:"cc454e92a5427e2ad111e0241cf602248cda6f8ccd82f8af02bf123a76dca236"};
+var TERMS='Materi ini (User Guide Interaktif SIT NCSGF) beserta seluruh kode, rancangan, ide, alur, animasi, dan fiturnya adalah karya dan hak cipta <b>Berca &times; PT Jamkrida Jakarta (Perseroda)</b>, untuk keperluan internal.<br><br><b>Dilarang tanpa izin:</b> menyalin, menggandakan, menyebarluaskan, merekayasa-balik, atau memakai ulang kode/ide/fungsi/fitur untuk keperluan lain; membuat karya turunan; membagikan akses ke pihak tak berwenang; atau menghapus tanda hak cipta/keaslian. Materi membawa tanda keaslian tersembunyi.';
+try{document.documentElement.dataset.fp=CONFIG.FP;console.log("%cMateri resmi NCSGF - FP "+CONFIG.FP,"color:#9cf")}catch(e){}
+(function(){var w=document.querySelector('.wm'),s='';for(var i=0;i<18;i++){s+='<b style="top:'+(i*6-3)+'%;left:'+((i%3)*34-6)+'%">RAHASIA · BERCA × JAMKRIDA · DILARANG MENYALIN</b>'}w.innerHTML=s})();
+(function(){var c=document.getElementById('clouds'),s='';var cfg=[[120,34,46,0],[90,55,60,-18],[150,22,40,-30],[70,68,52,-8],[110,12,66,-40]];for(var i=0;i<cfg.length;i++){var h=cfg[i][0],t=cfg[i][1],du=cfg[i][2],de=cfg[i][3];s+='<div class="cloud" style="width:'+(h*2.4)+'px;height:'+h+'px;top:'+t+'%;animation-duration:'+du+'s;animation-delay:'+de+'s"></div>'}c.innerHTML=s})();
+document.getElementById('tb').innerHTML=TERMS;document.getElementById('tb2').innerHTML=TERMS;
 function sha256(ascii){function r(v,a){return(v>>>a)|(v<<(32-a))}var mp=Math.pow,mw=mp(2,32),res='',words=[],abl=ascii.length*8,i,j;var h=sha256.h=sha256.h||[],k=sha256.k=sha256.k||[],pc=k.length,comp={};for(var c=2;pc<64;c++){if(!comp[c]){for(i=0;i<313;i+=c)comp[i]=c;h[pc]=(mp(c,.5)*mw)|0;k[pc++]=(mp(c,1/3)*mw)|0}}ascii+='\x80';while(ascii.length%64-56)ascii+='\x00';for(i=0;i<ascii.length;i++){j=ascii.charCodeAt(i);if(j>>8)return'';words[i>>2]|=j<<((3-i)%4)*8}words[words.length]=(abl/mw)|0;words[words.length]=abl;for(j=0;j<words.length;){var w=words.slice(j,j+=16),oh=h;h=h.slice(0,8);for(i=0;i<64;i++){var w15=w[i-15],w2=w[i-2],a=h[0],e=h[4],t1=h[7]+(r(e,6)^r(e,11)^r(e,25))+((e&h[5])^((~e)&h[6]))+k[i]+(w[i]=i<16?w[i]:(w[i-16]+(r(w15,7)^r(w15,18)^(w15>>>3))+w[i-7]+(r(w2,17)^r(w2,19)^(w2>>>10)))|0),t2=(r(a,2)^r(a,13)^r(a,22))+((a&h[1])^(a&h[2])^(h[1]&h[2]));h=[(t1+t2)|0].concat(h);h[4]=(h[4]+t1)|0}for(i=0;i<8;i++)h[i]=(h[i]+oh[i])|0}for(i=0;i<8;i++)for(j=3;j+1;j--){var b=(h[i]>>(j*8))&255;res+=((b<16)?0:'')+b.toString(16)}return res}
 var lock=document.getElementById('lock'),terms=document.getElementById('terms');
-function toTerms(){lock.style.display='none';terms.style.display='block'}
-if(!CONFIG.AKTIFKAN_PASSCODE)toTerms();
+function log(ev){try{if(!CONFIG.ENDPOINT)return;fetch(CONFIG.ENDPOINT,{method:'POST',mode:'no-cors',body:JSON.stringify({action:ev,email:(localStorage.getItem('nexa_tester')||''),ua:navigator.userAgent})})}catch(e){}}
+function toTerms(){lock.style.display='none';terms.style.display='block';document.getElementById('who').textContent='Masuk sebagai: '+(localStorage.getItem('nexa_tester')||'')}
 document.getElementById('pf').addEventListener('submit',function(){
- var v=document.getElementById('pc').value||'',er=document.getElementById('er'),card=document.querySelector('.card');
- if(sha256(v)===CONFIG.PASSCODE_HASH){er.textContent='';toTerms()}
- else{er.textContent='Kata sandi salah. Hubungi pemilik materi bila lupa.';card.classList.remove('shake');void card.offsetWidth;card.classList.add('shake');document.getElementById('pc').select()}
+ var em=(document.getElementById('em').value||'').trim().toLowerCase(),pw=document.getElementById('pw').value||'',er=document.getElementById('er'),card=document.querySelector('.card');
+ var okE=CONFIG.EMAILS.indexOf(sha256(em))>=0, okP=sha256(pw)===CONFIG.PASS;
+ if(okE&&okP){localStorage.setItem('nexa_tester',em);er.textContent='';log('login');toTerms()}
+ else{er.textContent=!okE?'Email tidak terdaftar. Hubungi admin materi.':'Kata sandi salah.';card.classList.remove('shake');void card.offsetWidth;card.classList.add('shake')}
 });
-document.getElementById('openb').addEventListener('click',function(){
- if(CONFIG.BUKA_DI_TAB_BARU)window.open(CONFIG.GUIDE_URL,'_blank','noopener');else location.href=CONFIG.GUIDE_URL
-});
-var tm=document.getElementById('tmodal');
-document.getElementById('tlink').onclick=function(){tm.style.display='grid'};
-document.getElementById('mx').onclick=function(){tm.style.display='none'};
-tm.addEventListener('click',function(e){if(e.target===tm)tm.style.display='none'});
-</script>
-</body>
-</html>
+document.getElementById('openb').addEventListener('click',function(){window.open(CONFIG.GUIDE_URL,'_blank','noopener')});
+document.getElementById('findb').addEventListener('click',function(){location.href=CONFIG.FINDING_URL});
+var tm=document.getElementById('tmodal');document.getElementById('tlink').onclick=function(){tm.style.display='grid'};document.getElementById('mx').onclick=function(){tm.style.display='none'};tm.addEventListener('click',function(e){if(e.target===tm)tm.style.display='none'});
+</script></body></html>

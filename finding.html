@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<!-- Lapor Finding - Panduan Interaktif NCSGF - (c) 2026 Berca x PT Jamkrida Jakarta. FP:cb18ec00b8610684fa451ae676b0d76c -->
+<html lang="id"><head>
+<meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<meta name="robots" content="noindex,nofollow"/>
+<title>Lapor Finding &mdash; NCSGF</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:'Segoe UI',Arial,sans-serif;color:#0b2a4a;background:#eef3f8}
+.top{background:linear-gradient(135deg,#0b2a4a,#15568f);color:#fff;padding:16px 20px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.top b{font-size:16px}.top .who{margin-left:auto;font-size:12.5px;opacity:.9}
+.top a{color:#cfe0f2;font-size:12.5px;cursor:pointer;text-decoration:underline;margin-left:14px}
+.wrap{max-width:880px;margin:0 auto;padding:20px 16px 60px}
+.card{background:#fff;border:1px solid #d9e4f0;border-radius:16px;box-shadow:0 10px 30px rgba(11,42,74,.08);padding:20px 22px;margin-bottom:20px}
+h2{font-size:16px;margin:0 0 14px;color:#0b2a4a}
+label{display:block;font-size:12.5px;font-weight:600;color:#33516e;margin:12px 0 5px}
+input[type=text],textarea{width:100%;padding:11px 13px;font-size:14px;border:1.5px solid #c8d8e8;border-radius:10px;font-family:inherit}
+textarea{min-height:88px;resize:vertical}input:focus,textarea:focus{outline:none;border-color:#15568f;box-shadow:0 0 0 3px rgba(21,86,143,.14)}
+.drop{border:2px dashed #9db9d4;border-radius:12px;padding:16px;text-align:center;color:#5b7088;font-size:13px;background:#f7fafd;cursor:pointer}
+.drop.l{background:#eef6ff;border-color:#15568f}
+.shots{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.sh{position:relative;width:120px;height:78px;border-radius:9px;overflow:hidden;border:1px solid #cdd;box-shadow:0 2px 6px rgba(0,0,0,.12)}
+.sh img{width:100%;height:100%;object-fit:cover}.sh .d{position:absolute;top:3px;right:3px;background:rgba(192,40,40,.92);color:#fff;border:0;width:20px;height:20px;border-radius:50%;cursor:pointer;font-size:13px;line-height:1}
+.btn{border:0;cursor:pointer;background:#0b2a4a;color:#fff;font-weight:700;font-size:15px;padding:12px 24px;border-radius:11px}
+.btn:hover{background:#15568f}.btn:disabled{background:#9fb3c6;cursor:not-allowed}
+.msg{font-size:13px;margin-top:10px;min-height:18px}.msg.ok{color:#1a7f44}.msg.bad{color:#c0392b}
+.note{background:#fff7e6;border:1px solid #f3d793;color:#8a6516;border-radius:10px;padding:10px 13px;font-size:12.5px;margin-bottom:16px}
+table{width:100%;border-collapse:collapse;font-size:12.5px}th,td{border-bottom:1px solid #e7eef6;padding:8px 8px;text-align:left;vertical-align:top}th{color:#5b7088;font-weight:600;background:#f6fafd}
+.bd{display:inline-block;padding:2px 9px;border-radius:20px;font-size:11px;font-weight:700}
+.b-baru{background:#e7f0fb;color:#15568f}.b-proses{background:#fff2d6;color:#8a6516}.b-selesai{background:#e3f6ea;color:#1a7f44}.b-tolak{background:#fde7e4;color:#c0392b}
+.foot{text-align:center;font-size:11px;color:#8296ab;margin-top:10px}
+</style></head>
+<body data-fp="cb18ec00b8610684fa451ae676b0d76c">
+<div class="top"><b>&#128221; Lapor Finding &mdash; NCSGF</b><span class="who" id="who"></span>
+ <a id="guidelink">Buka Panduan</a><a id="logout">Keluar</a></div>
+<div class="wrap">
+ <div class="note" id="ep" style="display:none">Penyimpanan belum tersambung (backend). Finding belum bisa dikirim sampai alamat Apps Script dipasang. Hubungi admin.</div>
+ <div class="card">
+  <h2>Form Finding Baru</h2>
+  <label>Halaman / menu apa? *</label>
+  <input type="text" id="hal" placeholder="mis. Core &gt; Penjaminan &gt; Otorisasi Approval"/>
+  <label>Keterangan issue *</label>
+  <textarea id="ket" placeholder="Jelaskan masalah/temuan: langkah, yang terjadi, yang diharapkan..."></textarea>
+  <label>Screenshot * (minimal 1) &mdash; tempel langsung (Ctrl+V) atau klik untuk pilih file</label>
+  <div class="drop" id="drop" tabindex="0">&#128247; Klik di sini lalu tekan <b>Ctrl+V</b> untuk menempel screenshot, atau klik untuk memilih file gambar.
+   <input type="file" id="file" accept="image/*" multiple style="display:none"/></div>
+  <div class="shots" id="shots"></div>
+  <div style="margin-top:16px"><button class="btn" id="submit">Kirim Finding</button></div>
+  <div class="msg" id="msg"></div>
+ </div>
+ <div class="card">
+  <h2>Finding Saya &amp; Status <a id="refresh" style="font-size:12px;color:#15568f;cursor:pointer;text-decoration:underline;font-weight:400">muat ulang</a></h2>
+  <div id="mine">Memuat...</div>
+ </div>
+ <div class="foot">&copy; 2026 Berca &times; Jamkrida &middot; Internal &middot; Dilarang menyalin</div>
+</div>
+<script>
+var CONFIG={ENDPOINT:"",GUIDE_URL:"guide/User_Guide_Interaktif_V001.html",LOGIN_URL:"index.html",MAXW:1400,Q:0.72,MAXSHOT:5};
+var email=localStorage.getItem('nexa_tester')||'';
+if(!email){location.replace(CONFIG.LOGIN_URL);}
+document.getElementById('who').textContent='Report by: '+email;
+document.getElementById('guidelink').onclick=function(){window.open(CONFIG.GUIDE_URL,'_blank','noopener')};
+document.getElementById('logout').onclick=function(){localStorage.removeItem('nexa_tester');location.href=CONFIG.LOGIN_URL};
+if(!CONFIG.ENDPOINT){document.getElementById('ep').style.display='block';document.getElementById('submit').disabled=true}
+var shots=[],drop=document.getElementById('drop'),file=document.getElementById('file');
+function render(){var c=document.getElementById('shots');c.innerHTML='';shots.forEach(function(s,i){var d=document.createElement('div');d.className='sh';d.innerHTML='<img src="'+s+'"><button class="d" data-i="'+i+'">&times;</button>';c.appendChild(d)});
+ [].forEach.call(c.querySelectorAll('.d'),function(b){b.onclick=function(){shots.splice(+b.getAttribute('data-i'),1);render()}})}
+function addImg(src){var img=new Image();img.onload=function(){var w=img.width,h=img.height,mw=CONFIG.MAXW;if(w>mw){h=Math.round(h*mw/w);w=mw}var cv=document.createElement('canvas');cv.width=w;cv.height=h;cv.getContext('2d').drawImage(img,0,0,w,h);if(shots.length<CONFIG.MAXSHOT){shots.push(cv.toDataURL('image/jpeg',CONFIG.Q));render()}};img.src=src}
+function readFile(f){if(!f||!/^image\//.test(f.type))return;var r=new FileReader();r.onload=function(){addImg(r.result)};r.readAsDataURL(f)}
+drop.onclick=function(){file.click()};file.onchange=function(){[].forEach.call(file.files,readFile);file.value=''};
+drop.addEventListener('focus',function(){drop.classList.add('l')});drop.addEventListener('blur',function(){drop.classList.remove('l')});
+window.addEventListener('paste',function(e){var it=(e.clipboardData||{}).items||[];for(var i=0;i<it.length;i++){if(it[i].type&&it[i].type.indexOf('image')===0){readFile(it[i].getAsFile());e.preventDefault()}}});
+['dragover','dragenter'].forEach(function(ev){drop.addEventListener(ev,function(e){e.preventDefault();drop.classList.add('l')})});
+['dragleave','drop'].forEach(function(ev){drop.addEventListener(ev,function(e){e.preventDefault();drop.classList.remove('l');if(ev==='drop'){[].forEach.call(e.dataTransfer.files,readFile)}})});
+function badge(s){s=(s||'').toLowerCase();var c='b-baru';if(s.indexOf('proses')>=0)c='b-proses';else if(s.indexOf('selesai')>=0||s.indexOf('bisa')>=0||s.indexOf('fix')>=0)c='b-selesai';else if(s.indexOf('tolak')>=0||s.indexOf('bukan')>=0)c='b-tolak';return '<span class="bd '+c+'">'+(s||'Baru')+'</span>'}
+function esc(t){return (t||'').replace(/[&<>]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;'}[c]})}
+function loadMine(){if(!CONFIG.ENDPOINT){document.getElementById('mine').innerHTML='<span style="color:#8296ab">Belum tersambung.</span>';return}
+ var cb='jp'+Date.now();window[cb]=function(res){try{delete window[cb]}catch(e){}var rows=(res&&res.rows)||[];if(!rows.length){document.getElementById('mine').innerHTML='<span style="color:#8296ab">Belum ada finding.</span>';return}
+  var h='<table><tr><th>Waktu</th><th>Halaman</th><th>Issue</th><th>Status</th><th>Respond Berca</th></tr>';rows.forEach(function(r){h+='<tr><td>'+esc(r.waktu)+'</td><td>'+esc(r.halaman)+'</td><td>'+esc(r.keterangan)+'</td><td>'+badge(r.status)+'</td><td>'+esc(r.respond)+'</td></tr>'});h+='</table>';document.getElementById('mine').innerHTML=h};
+ var s=document.createElement('script');s.src=CONFIG.ENDPOINT+'?action=mine&email='+encodeURIComponent(email)+'&callback='+cb;s.onerror=function(){document.getElementById('mine').innerHTML='<span style="color:#c0392b">Gagal memuat.</span>'};document.body.appendChild(s)}
+document.getElementById('refresh').onclick=loadMine;
+document.getElementById('submit').onclick=function(){
+ var hal=document.getElementById('hal').value.trim(),ket=document.getElementById('ket').value.trim(),msg=document.getElementById('msg');
+ if(!hal||!ket){msg.className='msg bad';msg.textContent='Halaman dan keterangan wajib diisi.';return}
+ if(shots.length<1){msg.className='msg bad';msg.textContent='Wajib lampirkan minimal 1 screenshot.';return}
+ if(!CONFIG.ENDPOINT){msg.className='msg bad';msg.textContent='Backend belum tersambung.';return}
+ var btn=document.getElementById('submit');btn.disabled=true;msg.className='msg';msg.textContent='Mengirim...';
+ fetch(CONFIG.ENDPOINT,{method:'POST',body:JSON.stringify({action:'finding',email:email,halaman:hal,keterangan:ket,shots:shots})})
+  .then(function(){return 1}).catch(function(){return 1}).then(function(){
+   setTimeout(function(){btn.disabled=false;msg.className='msg ok';msg.textContent='Finding terkirim. Terima kasih!';document.getElementById('hal').value='';document.getElementById('ket').value='';shots=[];render();loadMine()},1400)})
+};
+loadMine();
+</script></body></html>

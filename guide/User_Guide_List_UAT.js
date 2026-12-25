@@ -150,10 +150,12 @@ function _buildInput(){
  $("uiDrop").addEventListener('dragover',function(e){e.preventDefault()});
  $("uiDrop").addEventListener('drop',function(e){e.preventDefault();[].forEach.call(e.dataTransfer.files,addImg)});
  document.addEventListener('paste',function(e){if(!_im.classList.contains('on'))return;var it=e.clipboardData&&e.clipboardData.items;if(!it)return;[].forEach.call(it,function(x){if(x.type&&x.type.indexOf('image')>=0)addImg(x.getAsFile())})});
+ $("uiHasil").onchange=function(){var d=$("uiDrop");if(this.value==='Fail'){d.innerHTML='\u{1F4CE} Screenshot/bukti <b>WAJIB</b> untuk Fail \u2014 tempel (Ctrl+V), klik, atau seret ke sini';d.style.borderColor='#dc3c3d';d.style.color='#dc2626';d.style.background='#fef2f2'}else{d.innerHTML='\u{1F4CE} Tempel (Ctrl+V), klik untuk pilih, atau seret screenshot ke sini (opsional)';d.style.borderColor='';d.style.color='';d.style.background=''}};
  $("uiSub").onclick=function(){
   var hv=$("uiHasil").value;
   if(!hv){$("uiMsg").style.color='#dc2626';$("uiMsg").textContent='Pilih hasil Pass atau Fail dulu.';return}
   if(!meEmail()){$("uiMsg").style.color='#dc2626';$("uiMsg").textContent='Anda belum login lewat portal, hasil tidak bisa disimpan atas nama Anda.';return}
+  if(hv==='Fail'&&(!_shots||!_shots.length)){$("uiMsg").style.color='#dc2626';$("uiMsg").textContent='Hasil Fail wajib melampirkan minimal 1 screenshot/bukti.';return}
   var btn=$("uiSub");btn.disabled=true;btn.textContent='Mengirim\u2026';$("uiMsg").style.color='#475569';$("uiMsg").textContent='';
   var payload={action:'uat',tc:_curR[1],app:_curR[0],judul:_curR[2],hasil:hv,ket:$("uiKet").value||'',email:meEmail(),shots:_shots};
   fetch(ENDPOINT,{method:'POST',mode:'no-cors',body:JSON.stringify(payload)}).then(function(){
@@ -181,6 +183,7 @@ function openInput(r){
  _buildInput();_curR=r;_shots=[];_im.renderShots();
  var X=UATRES[r[1]];
  $("uiHasil").value=(X&&(X.hasil==='Pass'||X.hasil==='Fail'))?X.hasil:'';
+ try{$("uiHasil").dispatchEvent(new Event('change'))}catch(e){}
  $("uiKet").value=(X&&X.ket)?X.ket:'';
  $("uiTc").textContent=r[1]+'  \u00b7  '+r[0];
  $("uiExp").textContent=r[2];

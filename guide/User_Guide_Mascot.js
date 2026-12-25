@@ -83,9 +83,17 @@ var css=
 '#msc .mflame{position:absolute;left:34px;bottom:4px;width:28px;height:40px;opacity:0;pointer-events:none;background:radial-gradient(ellipse at 50% 20%,#fff 0 18%,#ffd24a 30%,#ff8a1e 60%,rgba(255,80,0,0) 85%);border-radius:50% 50% 50% 50%/30% 30% 70% 70%;filter:blur(1px)}'+
 '#mscfw{position:fixed;inset:0;z-index:87;pointer-events:none}'+
 '@media(prefers-reduced-motion:reduce){#msc *{animation:none!important}}'+
+'#msc .mmute{position:absolute;top:-4px;left:-4px;width:22px;height:22px;border-radius:50%;border:0;background:#123a63;color:#fff;font-size:11px;line-height:22px;padding:0;cursor:pointer;pointer-events:auto;box-shadow:0 2px 6px rgba(0,0,0,.3);z-index:3;opacity:0;transition:opacity .2s}'+
+'#msc:hover .mmute{opacity:1}'+
 '#sitov .pill,#uatov .pill{cursor:pointer;transition:transform .12s}#sitov .pill:hover,#uatov .pill:hover{transform:scale(1.12)}';
 
 var w,SV,bub,box,flame,hideT=0,ctx=null,lastReact=0,bubT=null;
+var mMuted=false;try{mMuted=localStorage.getItem('msc_mute')==='1'}catch(e){}
+var mVoices=[];
+function loadVoices(){try{mVoices=(window.speechSynthesis&&speechSynthesis.getVoices())||[]}catch(e){mVoices=[]}}
+if(window.speechSynthesis){loadVoices();try{speechSynthesis.addEventListener('voiceschanged',loadVoices)}catch(e){try{speechSynthesis.onvoiceschanged=loadVoices}catch(x){}}}
+function pickVoice(){if(!mVoices.length)loadVoices();return mVoices.find(function(v){return /id[-_]?id/i.test(v.lang)})||mVoices.find(function(v){return /indones/i.test(v.name)})||mVoices.find(function(v){return /^id/i.test(v.lang)})||null}
+function speak(t){if(mMuted||!t||!window.speechSynthesis)return;try{speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(String(t).replace(/[🎉👍🚀🙏😢🎆🔎💪🤖🧪🧭]/g,''));var v=pickVoice();if(v){u.voice=v;u.lang=v.lang}else{u.lang='id-ID'}u.rate=1;u.pitch=1.03;speechSynthesis.speak(u)}catch(e){}}
 function build(){
  if(document.getElementById('msc'))return;
  var st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
@@ -93,6 +101,8 @@ function build(){
  w.innerHTML='<div class="mbub"></div><div class="mbox" title="Maskot panduan">'+robot()+'<div class="mflame"></div></div>';
  document.body.appendChild(w);
  SV=w.querySelector('.nr_'+P);bub=w.querySelector('.mbub');box=w.querySelector('.mbox');flame=w.querySelector('.mflame');
+ var mb=document.createElement('button');mb.className='mmute';mb.title='Suara maskot on/off';mb.textContent=mMuted?'🔇':'🔊';w.appendChild(mb);
+ mb.onclick=function(e){e.stopPropagation();mMuted=!mMuted;mb.textContent=mMuted?'🔇':'🔊';try{localStorage.setItem('msc_mute',mMuted?'1':'0')}catch(x){}if(mMuted&&window.speechSynthesis){try{speechSynthesis.cancel()}catch(y){}}else{speak('Suara maskot aktif')}};
  box.addEventListener('click',function(){ if(Math.random()<.5)G.wave(); else G.cheer(); say(R(SAY.tap)); });
 }
 function q(s){return SV.querySelector(s)}
@@ -119,7 +129,7 @@ var SAY={
  find:['Cari menu atau flow? Ketik kata kuncinya ya.','Saya bantu temukan yang Anda cari 🔎','Ketik apa saja, nanti saya arahkan.']
 };
 function say(txt,ms){
- if(!txt)return;bub.textContent=txt;bub.classList.add('on');clearTimeout(bubT);
+ if(!txt)return;speak(txt);bub.textContent=txt;bub.classList.add('on');clearTimeout(bubT);
  bubT=setTimeout(function(){bub.classList.remove('on')},ms||Math.max(2600,txt.length*70));
 }
 

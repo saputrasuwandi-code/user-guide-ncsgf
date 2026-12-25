@@ -12,6 +12,10 @@ function loadUat(cb){try{var cbn='uatcb'+Math.floor(Math.random()*1e9);window[cb
    if(cb)cb()};
  var sc=document.createElement('script');sc.src=ENDPOINT+'?action=uatall&callback='+cbn+'&t='+Date.now();sc.onerror=function(){sc.remove();UATLOADED=true;if(cb)cb()};document.body.appendChild(sc)}catch(e){UATLOADED=true;if(cb)cb()}}
 function histUat(tc,cb){try{var cbn='uath'+Math.floor(Math.random()*1e9);window[cbn]=function(res){try{delete window[cbn]}catch(e){}cb(res&&res.ok&&res.rows?res.rows:[])};var sc=document.createElement('script');sc.src=ENDPOINT+'?action=uathist&tc='+encodeURIComponent(tc)+'&email='+encodeURIComponent(meEmail())+'&callback='+cbn+'&t='+Date.now();sc.onerror=function(){sc.remove();cb([])};document.body.appendChild(sc)}catch(e){cb([])}}
+function umeta(tc){return (window.UAT_META&&window.UAT_META[tc])||null}
+var METALOADED=false;
+function loadMeta(cb){if(window.UAT_META){METALOADED=true;if(cb)cb();return}if(loadMeta._l){loadMeta._q=loadMeta._q||[];if(cb)loadMeta._q.push(cb);return}loadMeta._l=true;var sc=document.createElement('script');sc.src='User_Guide_UAT_Meta.js?v=26d4';sc.onload=function(){METALOADED=true;if(cb)cb();(loadMeta._q||[]).forEach(function(f){f()});loadMeta._q=[]};sc.onerror=function(){sc.remove();METALOADED=true;if(cb)cb()};document.head.appendChild(sc)}
+function catColor(tc){var m=umeta(tc);var k=(m&&m.k)||'';if(/egat/i.test(k))return '#dc2626';if(/batas/i.test(k))return '#d97706';return '#1d4ed8'}
 var $=function(id){return document.getElementById(id)};
 var MODS=[["MP","Mitra Portal (MP)"],["Core","Core Penjaminan"],["FMS","FMS (Keuangan)"],["E2E","End to End (MP–Core–FMS)"]];
 var FLOWS=["SB Konvensional","SB Syariah","CB Konvensional","CB Syariah","Klaim","Subrogasi","Non Penjaminan","Menu Master","Other"];
@@ -25,7 +29,7 @@ var css=document.createElement("style");css.textContent=
 document.head.appendChild(css);
 var ov=document.createElement("div");ov.id="uatov";ov.innerHTML='<div class="uh"><h2 id="uatT">UAT list – test case UAT dan langkah guide</h2><button class="uvb on" data-uv="list">📝 UAT list</button><button class="uvb" data-uv="dash">📊 Dashboard UAT</button><button id="uatX" style="margin-left:auto">✕ Tutup</button></div><div class="ub" id="uatB"></div>';document.body.appendChild(ov);
 var UVIEW="list";
-try{var _us=document.createElement("style");_us.textContent=".uh .uvb{border:1px solid rgba(255,255,255,.55);background:rgba(255,255,255,.12);color:#fff;border-radius:16px;padding:6px 14px;font:700 12.5px inherit;cursor:pointer}.uh .uvb.on{background:#fff;color:#14532d}.ub .uempty{background:#fff;border:1px dashed #cbd5e1;border-radius:14px;padding:40px 22px;text-align:center;color:#475569;margin-top:6px}.ub .uempty .ic{font-size:40px;margin-bottom:10px}.ub .uempty h3{margin:0 0 6px;color:#14532d;font-size:17px}.ub .uempty p{margin:3px 0;font-size:13.5px}.ub .ukpi{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0 4px}.ub .ukpi>div{background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:12px}.ub .ukpi b{display:block;font-size:24px;color:#14532d}.ub .ukpi span{font-size:11.5px;color:#64748b}.ul-meta{display:block;margin-top:3px;color:#475569;font-size:11px}.ul-oth{display:block;margin-top:2px;color:#1d4ed8;font-size:11px}.ul-act{display:flex;flex-direction:column;gap:6px;align-items:stretch}.ul-in{border:1px solid #15803d;background:#f0fdf4;color:#15803d;border-radius:16px;padding:5px 12px;font:700 12px inherit;cursor:pointer;white-space:nowrap}.ul-in:hover{background:#15803d;color:#fff}";document.head.appendChild(_us)}catch(e){}
+try{var _us=document.createElement("style");_us.textContent=".uh .uvb{border:1px solid rgba(255,255,255,.55);background:rgba(255,255,255,.12);color:#fff;border-radius:16px;padding:6px 14px;font:700 12.5px inherit;cursor:pointer}.uh .uvb.on{background:#fff;color:#14532d}.ub .uempty{background:#fff;border:1px dashed #cbd5e1;border-radius:14px;padding:40px 22px;text-align:center;color:#475569;margin-top:6px}.ub .uempty .ic{font-size:40px;margin-bottom:10px}.ub .uempty h3{margin:0 0 6px;color:#14532d;font-size:17px}.ub .uempty p{margin:3px 0;font-size:13.5px}.ub .ukpi{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0 4px}.ub .ukpi>div{background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:12px}.ub .ukpi b{display:block;font-size:24px;color:#14532d}.ub .ukpi span{font-size:11.5px;color:#64748b}.ul-meta{display:block;margin-top:3px;color:#475569;font-size:11px}.ul-oth{display:block;margin-top:2px;color:#1d4ed8;font-size:11px}.ul-act{display:flex;flex-direction:column;gap:6px;align-items:stretch}.ul-in{border:1px solid #15803d;background:#f0fdf4;color:#15803d;border-radius:16px;padding:5px 12px;font:700 12px inherit;cursor:pointer;white-space:nowrap}.ul-in:hover{background:#15803d;color:#fff}.ul-unit{display:block;margin-top:3px;color:#334155;font-size:11px}.ul-kat{display:block;font-size:10px;font-weight:700;opacity:.85;margin-top:1px}";document.head.appendChild(_us)}catch(e){}
 function uatDashEmpty(){var tot=U.rows.length,pass=0,fail=0;
  U.rows.forEach(function(r){var s=uatStatus(r);if(s==="Pass")pass++;else if(s==="Fail")fail++});
  var done=pass+fail,belum=tot-done,pr=done?Math.round(pass*1000/done)/10:0;
@@ -41,7 +45,7 @@ function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return
 function fx(id){var k=-1;DATA.flows.some(function(f,i){if(f.id===id){k=i;return true}});return k}
 function ok(r){return r[6].filter(function(t){return fx(t.f)>=0})}
 function stk(s){return (s==="Pass"||s==="Fail")?s:(s==="Pending Retest"?"retest":"nottest")}
-function show(){UVIEW="list";ov.style.display="block";ov.querySelectorAll(".uh .uvb").forEach(function(x){x.classList.toggle("on",x.dataset.uv==="list")});render();ov.scrollTop=0;loadUat(function(){if(ov.style.display==="block")render()})}
+function show(){UVIEW="list";ov.style.display="block";ov.querySelectorAll(".uh .uvb").forEach(function(x){x.classList.toggle("on",x.dataset.uv==="list")});render();ov.scrollTop=0;loadMeta(function(){if(ov.style.display==="block")render()});loadUat(function(){if(ov.style.display==="block")render()})}
 window.UAT_LIST.show=show;
 function render(){var B=$("uatB");var _t=$("uatT");if(UVIEW==="dash"){if(_t)_t.textContent="Dashboard UAT – ringkasan hasil";B.innerHTML=uatDashEmpty();return;}if(_t)_t.textContent="UAT list – test case UAT dan langkah guide";var cM=function(m){return U.rows.filter(function(r){return !m||r[0]===m}).length};
  var mods='<button class="ul-c'+(FM===""?" on":"")+'" data-m="">Semua ('+U.rows.length+')</button>'+MODS.map(function(m){return '<button class="ul-c'+(FM===m[0]?" on":"")+'" data-m="'+m[0]+'">'+m[0]+' ('+cM(m[0])+')</button>'}).join("");
@@ -60,15 +64,18 @@ function render(){var B=$("uatB");var _t=$("uatT");if(UVIEW==="dash"){if(_t)_t.t
  B.querySelectorAll("[data-s]").forEach(function(c){c.onchange=function(){FS[c.dataset.s]=c.checked;list()}});
  $("ulOnly").onchange=function(){ONLY=this.checked;list()};var q=$("ulQ");q.oninput=function(){Q=q.value;list()};list()}
 function list(){var q=Q.trim().toLowerCase(),h="";
- MODS.forEach(function(m){if(FM&&FM!==m[0])return;var rs=U.rows.filter(function(r){return r[0]===m[0]&&(!FF||r[4]===FF)&&FS[stk(uatStatus(r))]&&(!ONLY||ok(r).length)&&(!q||(r[1]+" "+r[2]+" "+r[5]).toLowerCase().indexOf(q)>=0)});
+ MODS.forEach(function(m){if(FM&&FM!==m[0])return;var rs=U.rows.filter(function(r){return r[0]===m[0]&&(!FF||r[4]===FF)&&FS[stk(uatStatus(r))]&&(!ONLY||ok(r).length)&&(!q||(r[1]+" "+r[2]+" "+r[5]+" "+((umeta(r[1])&&umeta(r[1]).u)||"")).toLowerCase().indexOf(q)>=0)});
   var all=U.rows.filter(function(r){return r[0]===m[0]}),gg=all.filter(function(r){return ok(r).length}).length;
   h+='<div class="ul-m"><h3>'+m[1]+' <small>'+rs.length+' TC ditampilkan · total '+all.length+' · ada guide '+gg+'</small></h3>';
   rs.forEach(function(r){var T=ok(r),us=uatStatus(r),S=STC[us]||STC["Not Test"],X=UATRES[r[1]];
    var lbl=us==="Not Test"?"Belum di-UAT":us;
    var oth=UATOTH[r[1]]||[];
+   var M=umeta(r[1]),col=catColor(r[1]),steps=(M&&M.s)||'',unit=(M&&M.u)||'',kat=(M&&M.k)||'';
    var meta=(X?'<small class="ul-meta">👤 Anda: '+esc(X.hasil)+(X.report?' · '+esc(X.report):'')+(X.update&&X.update!==X.report?' · upd '+esc(X.update):'')+'</small>':'')+
      (oth.length?'<small class="ul-oth">👥 '+oth.slice(0,3).map(function(o){return esc(o.hasil)+' oleh '+esc(String(o.by||'').split('@')[0])}).join(', ')+(oth.length>3?(' +'+(oth.length-3)+' lainnya'):'')+'</small>':'');
-   h+='<div class="ul-i'+(T.length?'':' cs')+'"><span><span class="ul-p" style="background:'+S[0]+'">'+S[1]+' '+esc(lbl)+'</span></span><span class="tc">'+esc(r[1])+'</span><span class="tt">'+esc(r[2])+'<small><span class="ul-tag">'+esc(r[4])+'</span>'+esc(r[5])+' · '+esc(r[7])+' baris '+r[8]+'</small>'+meta+'</span><span class="ul-act"><button class="ul-b" data-tc="'+esc(r[1])+'">'+(T.length?'▶ Guide ('+T.length+')':'⏳ Guide')+'</button><button class="ul-in" data-tc="'+esc(r[1])+'">✎ Input hasil</button></span></div>'});
+   var unitLine=unit?'<small class="ul-unit">🧪 Penguji (Unit): '+esc(unit)+'</small>':'';
+   var tcTitle=steps?' title="Langkah Pengujian:\n'+esc(steps)+'"':'';
+   h+='<div class="ul-i'+(T.length?'':' cs')+'"><span><span class="ul-p" style="background:'+S[0]+'">'+S[1]+' '+esc(lbl)+'</span></span><span class="tc" style="color:'+col+';font-weight:700;cursor:help"'+tcTitle+'>'+esc(r[1])+(kat?'<small class="ul-kat" style="color:'+col+'">'+esc(kat)+'</small>':'')+'</span><span class="tt">'+esc(r[2])+'<small><span class="ul-tag">'+esc(r[4])+'</span>'+esc(r[5])+' · '+esc(r[7])+' baris '+r[8]+'</small>'+unitLine+meta+'</span><span class="ul-act"><button class="ul-b" data-tc="'+esc(r[1])+'">'+(T.length?'▶ Guide ('+T.length+')':'⏳ Guide')+'</button><button class="ul-in" data-tc="'+esc(r[1])+'">✎ Input hasil</button></span></div>'});
   if(!rs.length)h+='<div class="ul-i"><span></span><span></span><span class="tt" style="color:#64748b">Tidak ada TC dengan filter ini.</span><span></span></div>';h+='</div>'});
  $("ulL").innerHTML=h;
  $("ulL").querySelectorAll(".ul-b").forEach(function(b){b.onclick=function(){var r=U.rows.find(function(x){return x[1]===b.dataset.tc});open(r)}});
@@ -126,6 +133,7 @@ function _buildInput(){
  _im.innerHTML='<div class="ic2"><div class="ih"><span>\u{1F4DD}</span><b>Input hasil UAT</b><button id="uiX">&times;</button></div>'+
   '<div class="ib"><div class="tcid" id="uiTc"></div>'+
   '<div class="exp"><span class="lab">\u{1F3AF} Hasil yang diharapkan (expected result)</span><div id="uiExp"></div></div>'+
+  '<div class="exp" style="border-left-color:#15803d;background:#f0fdf4;border-color:#bbf7d0"><span class="lab" style="color:#15803d">\u{1F9ED} Langkah Pengujian</span><div id="uiSteps" style="white-space:pre-line"></div></div>'+
   '<label class="fl" for="uiHasil">Hasil pengujian Anda</label>'+
   '<select id="uiHasil"><option value="">\u2014 pilih Pass / Fail \u2014</option><option value="Pass">\u2713 Pass</option><option value="Fail">\u2715 Fail</option></select>'+
   '<label class="fl" for="uiKet">Keterangan (opsional)</label>'+
@@ -186,7 +194,9 @@ function openInput(r){
  try{$("uiHasil").dispatchEvent(new Event('change'))}catch(e){}
  $("uiKet").value=(X&&X.ket)?X.ket:'';
  $("uiTc").textContent=r[1]+'  \u00b7  '+r[0];
- $("uiExp").textContent=r[2];
+ var _m=umeta(r[1]);
+ $("uiExp").textContent=(_m&&_m.e)?_m.e:r[2];
+ $("uiSteps").textContent=(_m&&_m.s)?_m.s:'(Langkah pengujian tidak tersedia untuk TC ini)';
  $("uiHist").innerHTML='<h4>Riwayat laporan Anda</h4><div class="emp">Memuat\u2026</div>';
  if(!meEmail()){$("uiMsg").style.color='#b45309';$("uiMsg").textContent='Anda membuka guide tanpa login portal \u2014 hasil tidak bisa disimpan atas nama Anda.';}else{$("uiMsg").textContent='';}
  _im.classList.add('on');

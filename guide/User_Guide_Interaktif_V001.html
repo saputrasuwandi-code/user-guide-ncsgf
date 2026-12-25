@@ -207,6 +207,19 @@ header{padding-right:220px!important}
 </div>
 <script>window.GUIDE_LOADING=function(on,msg){var l=document.getElementById('guideToast');if(on){if(!l){l=document.createElement('div');l.id='guideToast';l.style.cssText='position:fixed;left:50%;top:18px;transform:translateX(-50%);z-index:9998;background:#0e2947;color:#eaf2fb;font:600 13px Segoe UI,Arial,sans-serif;padding:10px 16px;border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.35);display:flex;gap:8px;align-items:center';document.body.appendChild(l)}l.innerHTML='<span style="font-size:17px">🤖</span>'+(msg||'Sedang memuat… mohon bersabar ya 🙏');l.style.display='flex'}else if(l){l.style.display='none'}};
 document.addEventListener('DOMContentLoaded',function(){var l=document.getElementById('guideLoad');if(l){l.style.transition='opacity .4s';l.style.opacity='0';setTimeout(function(){try{l.remove()}catch(e){}},450)}});</script>
+<script>/* RTO: 30 menit tanpa aktivitas -> kunci & minta login ulang; guide hanya terbuka bila sudah login via portal */
+(function(){var IDLE=60*60*1000,last=Date.now(),locked=false;
+ function portal(){try{localStorage.removeItem('nexa_tester')}catch(e){}location.href='../index.html';}
+ function lock(msg){if(locked)return;locked=true;try{if(window.speechSynthesis)speechSynthesis.cancel()}catch(e){}
+  var o=document.createElement('div');o.id='rtoLock';o.style.cssText='position:fixed;inset:0;z-index:2147483646;background:rgba(8,22,40,.93);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#eaf2fb;font-family:Segoe UI,Arial,sans-serif;text-align:center;padding:24px';
+  o.innerHTML='<div style="font-size:52px">🔒</div><div style="font-size:19px;font-weight:800;margin-top:10px">Sesi berakhir</div><div style="font-size:14px;opacity:.92;margin-top:8px;max-width:370px;line-height:1.55">'+(msg||'Panduan terkunci karena tidak ada aktivitas selama 1 jam. Silakan login ulang untuk melanjutkan.')+'</div><button id="rtoBtn" style="margin-top:18px;border:0;background:#f6a81c;color:#0b2a4a;font-weight:800;font-size:15px;padding:12px 26px;border-radius:12px;cursor:pointer">🔑 Login ulang</button>';
+  (document.body||document.documentElement).appendChild(o);var bb=document.getElementById('rtoBtn');if(bb)bb.onclick=portal;}
+ function bump(){last=Date.now();}
+ ['pointerdown','mousedown','click','keydown','wheel','touchstart','touchmove'].forEach(function(ev){document.addEventListener(ev,bump,{passive:true,capture:true})});
+ setInterval(function(){if(locked)return;if(Date.now()-last>=IDLE)lock();},15000);
+ function gate(){try{if(!localStorage.getItem('nexa_tester'))lock('Untuk membuka panduan, silakan login dulu lewat portal.');}catch(e){}}
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',gate);else gate();
+})();</script>
 <div class="app">
   <header>
     <div class="logos"><img id="lgJ" alt="Jamkrida"><i></i><img id="lgB" alt="Berca"></div>

@@ -95,7 +95,7 @@ if(window.speechSynthesis){loadVoices();try{speechSynthesis.addEventListener('vo
 function pickVoice(){if(!mVoices.length)loadVoices();return mVoices.find(function(v){return /id[-_]?id/i.test(v.lang)})||mVoices.find(function(v){return /indones/i.test(v.name)})||mVoices.find(function(v){return /^id/i.test(v.lang)})||null}
 var mAudio=null;
 function ttsSpeak(t){if(!window.speechSynthesis)return;try{speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(String(t).replace(/[🎉👍🚀🙏😢🎆🔎💪🤖🧪🧭]/g,''));var v=pickVoice();if(v){u.voice=v;u.lang=v.lang}else{u.lang='id-ID'}u.rate=1;u.pitch=1.03;speechSynthesis.speak(u)}catch(e){}}
-function speak(t){if(mMuted||!t)return;try{var au=window.MASCOT_AU&&window.MASCOT_AU[t];if(au){if(!mAudio)mAudio=new Audio();try{mAudio.pause()}catch(e){}try{if(window.speechSynthesis)speechSynthesis.cancel()}catch(e){}mAudio.src=au;mAudio.play().catch(function(){ttsSpeak(t)});return}ttsSpeak(t)}catch(e){ttsSpeak(t)}}
+function speak(t){if(mMuted||!t||ctx==='sit'||ctx==='uat')return;try{var au=window.MASCOT_AU&&window.MASCOT_AU[t];if(au){if(!mAudio)mAudio=new Audio();try{mAudio.pause()}catch(e){}try{if(window.speechSynthesis)speechSynthesis.cancel()}catch(e){}mAudio.src=au;mAudio.play().catch(function(){ttsSpeak(t)});return}ttsSpeak(t)}catch(e){ttsSpeak(t)}}
 function build(){
  if(document.getElementById('msc'))return;
  var st=document.createElement('style');st.textContent=css;document.head.appendChild(st);

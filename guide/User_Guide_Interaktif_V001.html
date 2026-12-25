@@ -214,9 +214,16 @@ document.addEventListener('DOMContentLoaded',function(){var l=document.getElemen
   var o=document.createElement('div');o.id='rtoLock';o.style.cssText='position:fixed;inset:0;z-index:2147483646;background:rgba(8,22,40,.93);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#eaf2fb;font-family:Segoe UI,Arial,sans-serif;text-align:center;padding:24px';
   o.innerHTML='<div style="font-size:52px">🔒</div><div style="font-size:19px;font-weight:800;margin-top:10px">Sesi berakhir</div><div style="font-size:14px;opacity:.92;margin-top:8px;max-width:370px;line-height:1.55">'+(msg||'Panduan terkunci karena tidak ada aktivitas selama 1 jam. Silakan login ulang untuk melanjutkan.')+'</div><button id="rtoBtn" style="margin-top:18px;border:0;background:#f6a81c;color:#0b2a4a;font-weight:800;font-size:15px;padding:12px 26px;border-radius:12px;cursor:pointer">🔑 Login ulang</button>';
   (document.body||document.documentElement).appendChild(o);var bb=document.getElementById('rtoBtn');if(bb)bb.onclick=portal;}
- function bump(){last=Date.now();}
+ var WARN=60*1000,warnEl=null,cdT=null;
+ function hideWarn(){if(warnEl){try{warnEl.remove()}catch(e){}warnEl=null;}if(cdT){clearInterval(cdT);cdT=null;}}
+ function showWarn(){if(warnEl||locked)return;warnEl=document.createElement('div');warnEl.id='rtoWarn';
+  warnEl.style.cssText='position:fixed;left:50%;top:16px;transform:translateX(-50%);z-index:2147483645;background:#8a1f1f;color:#fff;font:600 13px Segoe UI,Arial,sans-serif;padding:11px 16px;border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.4);max-width:92vw;text-align:center;line-height:1.4';
+  (document.body||document.documentElement).appendChild(warnEl);
+  function upd(){var rem=Math.max(0,IDLE-(Date.now()-last)),s=Math.ceil(rem/1000);if(warnEl)warnEl.innerHTML='⏳ Panduan akan terkunci dalam <b>'+s+' detik</b> karena tidak ada aktivitas. Klik di mana saja untuk tetap masuk.';}
+  upd();cdT=setInterval(upd,1000);}
+ function bump(){last=Date.now();if(warnEl)hideWarn();}
  ['pointerdown','mousedown','click','keydown','wheel','touchstart','touchmove'].forEach(function(ev){document.addEventListener(ev,bump,{passive:true,capture:true})});
- setInterval(function(){if(locked)return;if(Date.now()-last>=IDLE)lock();},15000);
+ setInterval(function(){if(locked)return;var idle=Date.now()-last;if(idle>=IDLE){hideWarn();lock();}else if(idle>=IDLE-WARN){showWarn();}else if(warnEl){hideWarn();}},3000);
  function gate(){try{if(!localStorage.getItem('nexa_tester'))lock('Untuk membuka panduan, silakan login dulu lewat portal.');}catch(e){}}
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',gate);else gate();
 })();</script>
@@ -742,7 +749,7 @@ setTimeout(function(){try{
 <script>/* audio rekaman sapaan narator (seragam dgn narasi guide) */(function(){var s=document.createElement('script');s.src='User_Guide_Narator_Audio.js?v=26e3';s.onerror=function(){s.remove()};document.head.appendChild(s)})();</script>
 <script>/* audio rekaman maskot */(function(){var s=document.createElement('script');s.src='User_Guide_Mascot_Audio.js?v=26e3';s.onerror=function(){s.remove()};document.head.appendChild(s)})();</script>
 <script>/* Narator animasi opsional: hanya tampil bila User_Guide_Narator.js ada di folder yang sama */(function(){var s=document.createElement('script');s.src='User_Guide_Narator.js?v=26d8';s.onerror=function(){s.remove()};document.head.appendChild(s)})();</script>
-<script>/* Maskot reaktif opsional (List SIT/UAT, Find, Help) */(function(){var s=document.createElement('script');s.src='User_Guide_Mascot.js?v=26e3';s.onerror=function(){s.remove()};document.head.appendChild(s)})();</script>
+<script>/* Maskot reaktif opsional (List SIT/UAT, Find, Help) */(function(){var s=document.createElement('script');s.src='User_Guide_Mascot.js?v=26e4';s.onerror=function(){s.remove()};document.head.appendChild(s)})();</script>
 <script>/* Asisten Pencarian Pintar - Rekomendasi Berca (menu Help) */(function(){var s=document.createElement('script');s.src='User_Guide_Assistant.js?v=26d2';s.onerror=function(){s.remove()};document.head.appendChild(s)})();</script>
 <script>/* Maskot rahasia ninja (semua halaman) */(function(){var s=document.createElement('script');s.src='User_Guide_Ninja.js?v=26e1';s.onerror=function(){s.remove()};document.head.appendChild(s)})();</script>
 </body>

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>USER GUIDE INTERAKTIF NCSGF JAMKRIDA</title>
+<title>USER GUIDE INTERAKTIF NCSGF JAMKRIDA</title><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%230b2a4a'/><path d='M12 18 Q32 12 32 21 L32 48 Q32 43 12 46 Z' fill='%23f6a81c'/><path d='M52 18 Q32 12 32 21 L32 48 Q32 43 52 46 Z' fill='%23ffcf6b'/><rect x='30.7' y='20' width='2.6' height='28' rx='1' fill='%230b2a4a'/></svg>"/>
 <meta name="claude:search" content="Panduan interaktif langkah demi langkah proses Surety Bond end-to-end dari Mitra Portal, Core Penjaminan sampai FMS. Pengguna menekan Berikutnya atau Putar seperti video, memilih role atau step, dan melihat capture layar dengan kotak merah bernomor serta narasi. Mirip product tour atau interactive walkthrough aplikasi.">
 <style>
 :root{--navy:#0b2a4a;--blue:#1565c0;--sky:#e8f1fb;--red:#e53935;--ink:#1d2733;--mute:#5f6b7a;--line:#dde3ea;
@@ -210,10 +210,10 @@ document.addEventListener('DOMContentLoaded',function(){var l=document.getElemen
 <script>/* RTO: 30 menit tanpa aktivitas -> kunci & minta login ulang; guide hanya terbuka bila sudah login via portal */
 (function(){var IDLE=60*60*1000,last=Date.now(),locked=false;
  function portal(){try{localStorage.removeItem('nexa_tester');localStorage.removeItem('nexa_ticket');sessionStorage.removeItem('nexa_active')}catch(e){}location.href='../index.html';}
- function lock(msg){if(locked)return;locked=true;try{if(window.speechSynthesis)speechSynthesis.cancel()}catch(e){}
+ function lock(msg,mode){if(locked)return;locked=true;try{if(window.speechSynthesis)speechSynthesis.cancel()}catch(e){}var tab=(mode==='tab');
   var o=document.createElement('div');o.id='rtoLock';o.style.cssText='position:fixed;inset:0;z-index:2147483646;background:rgba(8,22,40,.93);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#eaf2fb;font-family:Segoe UI,Arial,sans-serif;text-align:center;padding:24px';
-  o.innerHTML='<div style="font-size:52px">🔒</div><div style="font-size:19px;font-weight:800;margin-top:10px">Sesi berakhir</div><div style="font-size:14px;opacity:.92;margin-top:8px;max-width:370px;line-height:1.55">'+(msg||'Panduan terkunci karena tidak ada aktivitas selama 1 jam. Silakan login ulang untuk melanjutkan.')+'</div><button id="rtoBtn" style="margin-top:18px;border:0;background:#f6a81c;color:#0b2a4a;font-weight:800;font-size:15px;padding:12px 26px;border-radius:12px;cursor:pointer">🔑 Login ulang</button>';
-  (document.body||document.documentElement).appendChild(o);var bb=document.getElementById('rtoBtn');if(bb)bb.onclick=portal;}
+  o.innerHTML='<div style="font-size:52px">'+(tab?'🗂️':'🔒')+'</div><div style="font-size:19px;font-weight:800;margin-top:10px">'+(tab?'Sudah dibuka di 2 tab':'Sesi berakhir')+'</div><div style="font-size:14px;opacity:.92;margin-top:8px;max-width:370px;line-height:1.55">'+(msg||'Panduan terkunci karena tidak ada aktivitas selama 1 jam. Silakan login ulang untuk melanjutkan.')+'</div><button id="rtoBtn" style="margin-top:18px;border:0;background:#f6a81c;color:#0b2a4a;font-weight:800;font-size:15px;padding:12px 26px;border-radius:12px;cursor:pointer">'+(tab?'🔄 Coba lagi':'🔑 Login ulang')+'</button>';
+  (document.body||document.documentElement).appendChild(o);var bb=document.getElementById('rtoBtn');if(bb)bb.onclick=(tab?function(){location.reload()}:portal);}
  var WARN=60*1000,warnEl=null,cdT=null;
  function hideWarn(){if(warnEl){try{warnEl.remove()}catch(e){}warnEl=null;}if(cdT){clearInterval(cdT);cdT=null;}}
  function showWarn(){if(warnEl||locked)return;warnEl=document.createElement('div');warnEl.id='rtoWarn';
@@ -224,8 +224,19 @@ document.addEventListener('DOMContentLoaded',function(){var l=document.getElemen
  function bump(){last=Date.now();if(warnEl)hideWarn();}
  ['pointerdown','mousedown','click','keydown','wheel','touchstart','touchmove'].forEach(function(ev){document.addEventListener(ev,bump,{passive:true,capture:true})});
  setInterval(function(){if(locked)return;var idle=Date.now()-last;if(idle>=IDLE){hideWarn();lock();}else if(idle>=IDLE-WARN){showWarn();}else if(warnEl){hideWarn();}},3000);
- function hasSession(){try{if(sessionStorage.getItem('nexa_active')==='1')return true;var tk=parseInt(localStorage.getItem('nexa_ticket')||'0',10);if(tk&&(Date.now()-tk)<60000&&localStorage.getItem('nexa_tester')){localStorage.removeItem('nexa_ticket');sessionStorage.setItem('nexa_active','1');return true;}try{localStorage.removeItem('nexa_ticket')}catch(e){}}catch(e){}return false;}
- function gate(){if(!hasSession())lock('Untuk membuka panduan, silakan login dulu lewat portal.');}
+ function loggedIn(){try{return !!localStorage.getItem('nexa_tester')}catch(e){return false}}
+ var TABID='g'+Date.now().toString(36)+Math.random().toString(36).slice(2),TTL=9000;
+ function tabsMap(){var m={};try{m=JSON.parse(localStorage.getItem('nexa_tabs')||'{}')}catch(e){m={}}return m;}
+ function saveTabs(m){try{localStorage.setItem('nexa_tabs',JSON.stringify(m))}catch(e){}}
+ function othersCount(){var m=tabsMap(),now=Date.now(),n=0;for(var k in m){if(k!==TABID&&(now-m[k])<=TTL)n++}return n;}
+ function reg(){var m=tabsMap(),now=Date.now();for(var k in m){if((now-m[k])>TTL)delete m[k]}m[TABID]=now;saveTabs(m);}
+ function unreg(){var m=tabsMap();delete m[TABID];saveTabs(m);}
+ function gate(){
+  if(!loggedIn()){lock('Untuk membuka panduan, silakan login dulu lewat portal.');return;}
+  if(othersCount()>=2){lock('Panduan hanya boleh dibuka di 2 tab sekaligus. Tutup salah satu tab yang sudah terbuka, lalu coba lagi.','tab');return;}
+  reg();setInterval(function(){if(!locked)reg();},4000);
+  window.addEventListener('beforeunload',unreg);window.addEventListener('pagehide',unreg);
+ }
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',gate);else gate();
 })();</script>
 <div class="app">

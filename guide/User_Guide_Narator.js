@@ -332,6 +332,35 @@ function init(){
   }
   requestAnimationFrame(loop)}
  window.NARATOR_DEBUG={G,idleAct,sleep,wake,say,push,setEyes,doPlay,stopPlay,peek,talkGesture,onSlide,setIdle:ms=>{lastActive=now()-ms},state:()=>({cur,sleeping,eyeState,playing,idle:now()-lastActive})};
+ // ===== Maskot rahasia: ninja (acak jarang di jam tertentu; klik logo Berca = lari bawah, logo Jamkrida = lari atas) =====
+ (function(){
+  function ninjaSvg(){var svg=robot('nj',PAL.m);
+   var band='<g class="njband"><rect x="22" y="28.5" width="76" height="7.6" rx="2" fill="#c0272d"/><rect x="22" y="30.3" width="76" height="2" fill="#f0565b" opacity=".7"/>'+
+    '<circle cx="60" cy="32.3" r="3.3" fill="#fff"/><path d="M57.6 32.3 h4.8 M60 29.9 v4.8" stroke="#c0272d" stroke-width="1"/>'+
+    '<path class="njtail njt1" d="M98 31 q20 1 33 11 q-16 0 -34 -4z" fill="#c0272d"/>'+
+    '<path class="njtail njt2" d="M98 35 q17 5 28 16 q-15 -2 -29 -9z" fill="#9e1f24"/></g>';
+   return svg.replace('</svg>',band+'</svg>')}
+  var njcss='#nrtNinja{position:fixed;z-index:62;width:70px;height:88px;left:-150px;bottom:46px;pointer-events:none;display:none;will-change:transform}#nrtNinja svg{width:70px;height:88px;overflow:visible}#nrtNinja .njtail{transform-box:fill-box;transform-origin:0% 50%;animation:njtail .5s ease-in-out infinite alternate}#nrtNinja .njt2{animation-duration:.42s}@keyframes njtail{from{transform:rotate(-8deg)}to{transform:rotate(18deg)}}';
+  var st=document.createElement('style');st.textContent=njcss;document.head.appendChild(st);
+  var nj=document.createElement('div');nj.id='nrtNinja';nj.innerHTML=ninjaSvg();document.body.appendChild(nj);
+  var njBusy=false;
+  function star(txt,x){var e=document.createElement('div');e.textContent=txt;e.style.cssText='position:absolute;top:-4px;left:'+(x||38)+'px;font-size:16px;pointer-events:none';nj.appendChild(e);e.animate([{opacity:0,transform:'translateY(5px)'},{opacity:1,offset:.3},{opacity:0,transform:'translateY(-16px)'}],{duration:950});setTimeout(function(){try{e.remove()}catch(x){}},1000)}
+  function end(){nj.style.display='none';njBusy=false}
+  function dash(){if(njBusy||hid)return;njBusy=true;var W=innerWidth;nj.style.top='auto';nj.style.bottom='46px';nj.style.left='-150px';nj.style.display='block';
+   setTimeout(function(){star('👀',44)},260);
+   var a=nj.animate([{transform:'translate(0,0) rotate(0)'},{transform:'translate(150px,0) rotate(0)',offset:.16},{transform:'translate(124px,2px) rotate(-5deg)',offset:.30},{transform:'translate(152px,0) rotate(0)',offset:.40},{transform:'translate('+(W+200)+'px,-6px) rotate(11deg)',offset:1}],{duration:2500,easing:'cubic-bezier(.45,0,.2,1)'});
+   a.onfinish=end;a.oncancel=end}
+  function top(){if(njBusy||hid)return;njBusy=true;var W=innerWidth,mid=Math.round(W*0.5);nj.style.bottom='auto';nj.style.top='10px';nj.style.left='-150px';nj.style.display='block';
+   var a=nj.animate([{transform:'translate(0,0) rotate(0)'},{transform:'translate('+(mid-90)+'px,0) rotate(7deg)',offset:.32},{transform:'translate('+(mid-28)+'px,28px) rotate(74deg)',offset:.44},{transform:'translate('+(mid-4)+'px,33px) rotate(82deg)',offset:.56},{transform:'translate('+(mid+6)+'px,2px) rotate(0)',offset:.68},{transform:'translate('+(mid+44)+'px,0) rotate(7deg)',offset:.80},{transform:'translate('+(W+200)+'px,-8px) rotate(11deg)',offset:1}],{duration:3500,easing:'ease-in-out'});
+   setTimeout(function(){star('💥',40)},Math.round(3500*0.47));
+   a.onfinish=end;a.oncancel=end}
+  function bind(){var lb=document.getElementById('lgB'),lj=document.getElementById('lgJ');
+   if(lb&&!lb.__nj){lb.__nj=1;lb.style.cursor='pointer';lb.title='…';lb.addEventListener('click',dash)}
+   if(lj&&!lj.__nj){lj.__nj=1;lj.style.cursor='pointer';lj.title='…';lj.addEventListener('click',top)}}
+  bind();setInterval(bind,3000);
+  setInterval(function(){if(njBusy||document.hidden||hid)return;var h=new Date().getHours();var night=(h>=22||h<5);var ch=night?0.06:0.015;if(Math.random()<ch){(Math.random()<.5?dash:top)()}},45000);
+  window.NARATOR_NINJA={dash:dash,top:top};
+ })();
  requestAnimationFrame(loop)}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();

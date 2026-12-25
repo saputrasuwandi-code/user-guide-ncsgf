@@ -187,7 +187,9 @@ window.MASCOT={
  react:reactStatus, fireworks:fireworks, say:say, G:G,
  passList:function(){G.cheer();fireworks();say(R(SAY.passList),3000)},
  failList:function(){G.cry();say(R(SAY.failList),3000)},
- onUatView:function(v){ if(v==='dash'){ setTimeout(function(){G.think();say('Dashboard UAT masih kosong — UAT belum dijalankan ya.',3200)},150) } }
+ progress:function(msg){ (Math.random()<.5?G.apolog:G.cross)(); say(msg||R(['Maaf, guide-nya masih dalam proses 🙏','Guide on progress — sabar ya, sedang disiapkan.','Belum siap, tim sedang menyiapkan guide-nya.']),3200); },
+ cheerUp:function(msg){ (Math.random()<.5?G.rocket:G.thumbs)(); if(msg)say(msg); },
+ onUatView:function(v){ if(v==='dash'){ setTimeout(function(){G.think();say('Dashboard UAT terisi dari hasil input UAT. Mulai input Pass/Fail di tab UAT list ya.',3400)},150) } }
 };
 
 // ---------- visibilitas ----------

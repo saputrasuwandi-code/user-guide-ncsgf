@@ -25,6 +25,9 @@ var css=document.createElement("style");css.textContent=
 document.head.appendChild(css);
 /* 3) overlay */
 var ov=document.createElement("div");ov.id="sitov";ov.innerHTML='<div class="sh"><h2 id="sitovT">SIT list</h2><button data-v="list">📋 SIT list</button><button data-v="dash">📊 Dashboard SIT</button><button id="sitovX">✕ Tutup</button></div><div class="sb" id="sitovB"></div>';document.body.appendChild(ov);
+(function(){var ps=document.createElement("style");ps.textContent=".sl-prog{border:1px solid #f59e0b;background:#fffbeb;color:#b45309;border-radius:16px;padding:4px 12px;font:700 12.5px inherit;cursor:pointer}.sl-prog:hover{background:#f59e0b;color:#fff}#sitcs{position:fixed;inset:0;z-index:92;background:rgba(6,20,36,.55);display:none;align-items:center;justify-content:center;padding:18px}#sitcs .bx{background:#fff;border-radius:16px;max-width:420px;width:100%;padding:24px 22px;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.4)}#sitcs .ic{font-size:44px}#sitcs h3{margin:6px 0 8px;color:#b45309;font-size:19px}#sitcs p{color:#475569;font-size:13.5px;line-height:1.5;margin:0 0 16px}#sitcs button{border:0;background:#123a63;color:#fff;border-radius:10px;padding:9px 22px;font:700 14px inherit;cursor:pointer}";document.head.appendChild(ps);
+var cs=document.createElement("div");cs.id="sitcs";cs.innerHTML='<div class="bx"><div class="ic">⏳</div><h3>Guide on progress</h3><p id="sitcsT"></p><button id="sitcsOk">OK</button></div>';document.body.appendChild(cs);
+cs.querySelector("#sitcsOk").onclick=function(){cs.style.display="none"};cs.addEventListener("click",function(e){if(e.target===cs)cs.style.display="none"})})();
 var VIEW="list",CHART=false,FIL={"Pass":true},Q="",OPEN={};
 ov.querySelectorAll(".sh button[data-v]").forEach(function(b){b.onclick=function(){show(b.dataset.v)}});$("sitovX").onclick=function(){ov.style.display="none"};
 document.addEventListener("keydown",function(e){if(e.key==="Escape"&&ov.style.display==="block")ov.style.display="none"});
@@ -54,13 +57,15 @@ function list(){var L=$("slL"),q=Q.trim().toLowerCase();var h="";
   h+='<div class="sl-m"><h3 data-m="'+m[0]+'">'+(closed?'▸':'▾')+' '+m[1]+' <small>'+rs.length+' TC ditampilkan · total '+all.length+' TC · Pass '+p.length+' (di guide '+pg+')</small></h3>';
   if(!closed){rs.forEach(function(r,ix){var T=tg(r[1]),ok=r[3]==="Pass"&&T.length;var g="";
    if(ok)g=T.map(function(t,ti){return '<span data-k="'+ti+'">▶ '+esc(tlabel(t))+'</span>'}).join("");
-   else if(r[3]==="Pass")g='<em>belum ada di guide</em>';else if(T.length)g='<span class="x" title="Langkah ada di guide, tetapi status test script belum Pass">langkah ada di guide · belum Pass</span>';else g='<em>–</em>';
+   else g='<button type="button" class="sl-prog" data-tc="'+esc(r[1])+'">⏳ Guide</button>';
    h+='<div class="sl-it'+(ok?' go':'')+'" data-tc="'+esc(r[1])+'" data-ok="'+(ok?1:0)+'"><span>'+pill(r[3])+'</span><span class="tc">'+esc(r[1])+'</span><span class="ttl">'+esc(r[2])+'<small>'+esc(D.src[r[4]])+' · baris '+r[5]+'</small></span><span class="sl-go">'+g+'</span></div>'});
    if(!rs.length)h+='<div class="sl-it"><span></span><span></span><span class="ttl" style="color:#64748b">Tidak ada TC dengan filter ini.</span><span></span></div>'}
   h+='</div>'});
  L.innerHTML=h;
  L.querySelectorAll(".sl-m>h3").forEach(function(e){e.onclick=function(){OPEN[e.dataset.m]=OPEN[e.dataset.m]===false;list()}});
- L.querySelectorAll(".sl-it.go").forEach(function(e){e.onclick=function(ev){var T=tg(e.dataset.tc),sp=ev.target.closest("span[data-k]");sitGo(T[sp?+sp.dataset.k:0])}})}
+ L.querySelectorAll(".sl-it.go").forEach(function(e){e.onclick=function(ev){var T=tg(e.dataset.tc),sp=ev.target.closest("span[data-k]");sitGo(T[sp?+sp.dataset.k:0])}});
+ L.querySelectorAll(".sl-prog").forEach(function(b){b.onclick=function(ev){ev.stopPropagation();var r=D.rows.find(function(x){return x[1]===b.dataset.tc});sitProg(r)}})}
+function sitProg(r){var el=$("sitcsT");if(el)el.innerHTML=(r?'<b>'+esc(r[1])+'</b><br>'+esc(r[2])+'<br><br>':'')+'Panduan interaktif untuk test case ini sedang disiapkan.';$("sitcs").style.display="flex";try{if(window.MASCOT)window.MASCOT.progress()}catch(e){}}
 /* 6) Dashboard */
 function cnt(rows){var c={tot:rows.length};ST.forEach(function(s){c[s[0]]=0});rows.forEach(function(r){c[r[3]]=(c[r[3]]||0)+1});c.exec=c.Pass+c.Fail+c.Blocked;return c}
 function pct(a,b){return b?Math.round(a*1000/b)/10:0}

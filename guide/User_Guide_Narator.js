@@ -88,6 +88,7 @@ function robot(p,o){
  const panel=o.fem?``:`<path d="M37 96 Q60 90 83 96 L82 101 Q60 95 38 101Z" fill="url(#${p}a)"/>`;
  const sh=o.fem?`<rect x="24" y="96" width="13" height="8" rx="4" fill="url(#${p}b)" stroke="${o.line}" stroke-width=".6"/><rect x="83" y="96" width="13" height="8" rx="4" fill="url(#${p}b)" stroke="${o.line}" stroke-width=".6"/>`:`<rect x="24" y="96" width="13" height="8" rx="4" fill="url(#${p}a)"/><rect x="83" y="96" width="13" height="8" rx="4" fill="url(#${p}a)"/>`;
  const blush=o.fem?`<ellipse cx="38" cy="65" rx="4.5" ry="2.6" fill="#ff8fb8" opacity=".55"/><ellipse cx="82" cy="65" rx="4.5" ry="2.6" fill="#ff8fb8" opacity=".55"/>`:'';
+ const flower=o.fem?`<g transform="translate(96,34)" filter="url(#${p}ds)"><circle cx="3.6" cy="0" r="2.5" fill="#ff7eb3"/><circle cx="1.1" cy="3.4" r="2.5" fill="#ff7eb3"/><circle cx="-2.9" cy="2.1" r="2.5" fill="#ff5fa2"/><circle cx="-2.9" cy="-2.1" r="2.5" fill="#ff5fa2"/><circle cx="1.1" cy="-3.4" r="2.5" fill="#ff7eb3"/><circle cx="0" cy="0" r="2.1" fill="#ffd54a"/></g>`:'';
  const arm=(cls,x)=>`<g class="${cls}"><rect x="${x}" y="99" width="14" height="30" rx="7" fill="url(#${p}b)" stroke="${o.line}" stroke-width=".8"/><path d="M${x+3} 103 v18" stroke="#fff" stroke-width="2" opacity=".7" stroke-linecap="round"/><circle cx="${x+7}" cy="131" r="6.2" fill="url(#${p}h)" stroke="${o.line}" stroke-width=".8"/></g>`;
  return `<svg viewBox="0 0 120 150" xmlns="http://www.w3.org/2000/svg" class="nr_${p}">
 <defs>
@@ -122,7 +123,7 @@ function robot(p,o){
   <rect x="29.6" y="35.6" width="60.8" height="40.8" rx="18.5" fill="none" stroke="#7fb7ff" stroke-width=".6" opacity=".35"/>
   <path d="M35 41 Q60 32 86 41" stroke="#fff" stroke-width="2.4" fill="none" opacity=".2" stroke-linecap="round"/>
   <path d="M78 70 q6 -3 8 -9" stroke="#fff" stroke-width="1.4" fill="none" opacity=".15" stroke-linecap="round"/>
-  ${blush}
+  ${blush}${flower}
   <g filter="url(#${p}gl)">
    <g class="neyes"></g>
    <ellipse class="nmouth" cx="60" cy="67" rx="5.5" ry="1.6" fill="#4ff0ff"/>
@@ -303,7 +304,7 @@ function init(){
   if(show&&restBoard.style.display!=='block'){positionBoard();restBoard.style.display='block'}
   else if(!show&&restBoard.style.display!=='none'){restBoard.style.display='none'}}
  function loop(t){
-  const s=slide(),self=selfSpeaking();const working=!hid&&((inPlayer()&&!!s)||onPicker()||self);nrBreakTick(t,working);const showable=(breakPhase==='leaving')?!hid:(working&&breakPhase!=='resting');
+  const s=slide(),self=selfSpeaking();const mscOn=document.body.classList.contains('msc-on');const working=!hid&&!mscOn&&((inPlayer()&&!!s)||onPicker()||self);nrBreakTick(t,working);const showable=(breakPhase==='leaving')?!hid:(working&&breakPhase!=='resting');
   w.classList.toggle('off',!showable||swapping);back.style.display=(hid&&inPlayer())?'block':'none';
   document.body.classList.toggle('nrt-on',showable);back.style.left=cur==='m'||!cur?'10px':'auto';back.style.right=cur==='f'?'10px':'auto';
   if(showable){

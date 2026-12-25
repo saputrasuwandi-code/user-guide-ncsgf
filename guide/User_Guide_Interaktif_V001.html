@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Panduan Interaktif Surety Bond End-to-End — NCSGF Jamkrida</title>
+<title>USER GUIDE INTERAKTIF NCSGF JAMKRIDA</title>
 <meta name="claude:search" content="Panduan interaktif langkah demi langkah proses Surety Bond end-to-end dari Mitra Portal, Core Penjaminan sampai FMS. Pengguna menekan Berikutnya atau Putar seperti video, memilih role atau step, dan melihat capture layar dengan kotak merah bernomor serta narasi. Mirip product tour atau interactive walkthrough aplikasi.">
 <style>
 :root{--navy:#0b2a4a;--blue:#1565c0;--sky:#e8f1fb;--red:#e53935;--ink:#1d2733;--mute:#5f6b7a;--line:#dde3ea;
@@ -209,7 +209,7 @@ header{padding-right:220px!important}
 document.addEventListener('DOMContentLoaded',function(){var l=document.getElementById('guideLoad');if(l){l.style.transition='opacity .4s';l.style.opacity='0';setTimeout(function(){try{l.remove()}catch(e){}},450)}});</script>
 <script>/* RTO: 30 menit tanpa aktivitas -> kunci & minta login ulang; guide hanya terbuka bila sudah login via portal */
 (function(){var IDLE=60*60*1000,last=Date.now(),locked=false;
- function portal(){try{localStorage.removeItem('nexa_tester')}catch(e){}location.href='../index.html';}
+ function portal(){try{localStorage.removeItem('nexa_tester');localStorage.removeItem('nexa_ticket');sessionStorage.removeItem('nexa_active')}catch(e){}location.href='../index.html';}
  function lock(msg){if(locked)return;locked=true;try{if(window.speechSynthesis)speechSynthesis.cancel()}catch(e){}
   var o=document.createElement('div');o.id='rtoLock';o.style.cssText='position:fixed;inset:0;z-index:2147483646;background:rgba(8,22,40,.93);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#eaf2fb;font-family:Segoe UI,Arial,sans-serif;text-align:center;padding:24px';
   o.innerHTML='<div style="font-size:52px">🔒</div><div style="font-size:19px;font-weight:800;margin-top:10px">Sesi berakhir</div><div style="font-size:14px;opacity:.92;margin-top:8px;max-width:370px;line-height:1.55">'+(msg||'Panduan terkunci karena tidak ada aktivitas selama 1 jam. Silakan login ulang untuk melanjutkan.')+'</div><button id="rtoBtn" style="margin-top:18px;border:0;background:#f6a81c;color:#0b2a4a;font-weight:800;font-size:15px;padding:12px 26px;border-radius:12px;cursor:pointer">🔑 Login ulang</button>';
@@ -224,7 +224,8 @@ document.addEventListener('DOMContentLoaded',function(){var l=document.getElemen
  function bump(){last=Date.now();if(warnEl)hideWarn();}
  ['pointerdown','mousedown','click','keydown','wheel','touchstart','touchmove'].forEach(function(ev){document.addEventListener(ev,bump,{passive:true,capture:true})});
  setInterval(function(){if(locked)return;var idle=Date.now()-last;if(idle>=IDLE){hideWarn();lock();}else if(idle>=IDLE-WARN){showWarn();}else if(warnEl){hideWarn();}},3000);
- function gate(){try{if(!localStorage.getItem('nexa_tester'))lock('Untuk membuka panduan, silakan login dulu lewat portal.');}catch(e){}}
+ function hasSession(){try{if(sessionStorage.getItem('nexa_active')==='1')return true;var tk=parseInt(localStorage.getItem('nexa_ticket')||'0',10);if(tk&&(Date.now()-tk)<60000&&localStorage.getItem('nexa_tester')){localStorage.removeItem('nexa_ticket');sessionStorage.setItem('nexa_active','1');return true;}try{localStorage.removeItem('nexa_ticket')}catch(e){}}catch(e){}return false;}
+ function gate(){if(!hasSession())lock('Untuk membuka panduan, silakan login dulu lewat portal.');}
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',gate);else gate();
 })();</script>
 <div class="app">
@@ -609,7 +610,7 @@ const FICON={money:'<svg viewBox="0 0 64 64"><rect x="6" y="16" width="52" heigh
  box:'<svg viewBox="0 0 64 64"><path d="M32 6l24 12v28L32 58 8 46V18z" fill="#2f6cf0"/><path d="M8 18l24 12 24-12M32 30v28" fill="none" stroke="#fff" stroke-width="3"/><circle cx="46" cy="44" r="10" fill="#f59e0b"/><text x="46" y="48.5" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">Rp</text></svg>',
  claim:'<svg viewBox="0 0 64 64"><rect x="12" y="6" width="40" height="52" rx="6" fill="#7b1fa2"/><path d="M20 18h24M20 26h24M20 34h14" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/><circle cx="44" cy="46" r="11" fill="#f59e0b"/><path d="M44 40v7M44 51v1" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/></svg>'};
 function useFlow(k){FI=k;FL=DATA.flows[k];if(FL.base)FL.slides=FL.base;DATA.apps=FL.apps;DATA.roles=FL.roles;DATA.steps=FL.steps;DATA.intro=FL.intro;S=FL.slides;R=FL.roles;i=0;fwLast=null;
- $('hTitle').textContent='Panduan Interaktif '+FL.title;$('pickBtn').textContent=FL.group?('◀ '+GLBL[FL.group]):'◀ Daftar flow';$('pickBtn').title=FL.group?('Kembali ke '+GLBL[FL.group]):'Kembali ke daftar flow';$('hSub').textContent=FL.sub+' · NCSGF Jamkrida';document.title='User Guide Interaktif — '+FL.title+' — NCSGF Jamkrida';
+ $('hTitle').textContent='Panduan Interaktif '+FL.title;$('pickBtn').textContent=FL.group?('◀ '+GLBL[FL.group]):'◀ Daftar flow';$('pickBtn').title=FL.group?('Kembali ke '+GLBL[FL.group]):'Kembali ke daftar flow';$('hSub').textContent=FL.sub+' · NCSGF Jamkrida';document.title='USER GUIDE INTERAKTIF NCSGF JAMKRIDA';
  buildChips();buildNav();buildHome();render();negInit()}
 function showPicker(sub){stopAll();if(sub===undefined)sub=(FL&&FL.group)||'';const p=$('picker');p.style.display='block';$('home').style.display='none';
  const card=(f,k)=>{const apps=[...new Set(f.steps.map(s=>s.app))];return `<button class="fcard" data-k="${k}"><span class="fi">${FICON[f.icon]||FICON.shield}</span><span class="ft">${f.title}</span><span class="fd">${f.desc}</span>
@@ -748,8 +749,8 @@ setTimeout(function(){try{
 <script>/* UAT list opsional: hanya tampil bila User_Guide_List_UAT.js ada di folder yang sama */(function(){var s=document.createElement('script');s.src='User_Guide_List_UAT.js?v=26d5';s.onerror=function(){s.remove()};document.head.appendChild(s)})();</script>
 <script>/* audio rekaman sapaan narator (seragam dgn narasi guide) */(function(){var s=document.createElement('script');s.src='User_Guide_Narator_Audio.js?v=26e3';s.onerror=function(){s.remove()};document.head.appendChild(s)})();</script>
 <script>/* audio rekaman maskot */(function(){var s=document.createElement('script');s.src='User_Guide_Mascot_Audio.js?v=26e3';s.onerror=function(){s.remove()};document.head.appendChild(s)})();</script>
-<script>/* Narator animasi opsional: hanya tampil bila User_Guide_Narator.js ada di folder yang sama */(function(){var s=document.createElement('script');s.src='User_Guide_Narator.js?v=26d8';s.onerror=function(){s.remove()};document.head.appendChild(s)})();</script>
-<script>/* Maskot reaktif opsional (List SIT/UAT, Find, Help) */(function(){var s=document.createElement('script');s.src='User_Guide_Mascot.js?v=26e4';s.onerror=function(){s.remove()};document.head.appendChild(s)})();</script>
+<script>/* Narator animasi opsional: hanya tampil bila User_Guide_Narator.js ada di folder yang sama */(function(){var s=document.createElement('script');s.src='User_Guide_Narator.js?v=26e5';s.onerror=function(){s.remove()};document.head.appendChild(s)})();</script>
+<script>/* Maskot reaktif opsional (List SIT/UAT, Find, Help) */(function(){var s=document.createElement('script');s.src='User_Guide_Mascot.js?v=26e5';s.onerror=function(){s.remove()};document.head.appendChild(s)})();</script>
 <script>/* Asisten Pencarian Pintar - Rekomendasi Berca (menu Help) */(function(){var s=document.createElement('script');s.src='User_Guide_Assistant.js?v=26d2';s.onerror=function(){s.remove()};document.head.appendChild(s)})();</script>
 <script>/* Maskot rahasia ninja (semua halaman) */(function(){var s=document.createElement('script');s.src='User_Guide_Ninja.js?v=26e1';s.onerror=function(){s.remove()};document.head.appendChild(s)})();</script>
 </body>

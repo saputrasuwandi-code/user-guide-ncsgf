@@ -120,13 +120,13 @@ function reset(){setEyes('open');setMouth('neutral')}
 
 var SAY={
  tap:['Halo! Butuh bantuan?','Semangat ya testing-nya!','Saya temani cek list-nya.'],
- pass:['Mantap! TC ini Pass 🎉','Lolos! Kerja bagus 👍','Hijau! Aman ini.','Pass! Lanjut yang berikutnya.'],
- fail:['Maaf, yang ini masih Fail 🙏','Hmm, TC ini belum lolos.','Belum berhasil, tim kita perbaiki ya.','Yah, Fail. Jangan menyerah!'],
- hold:['TC ini Hold / Blocked dulu ya.','Ditahan dulu, menunggu perbaikan.'],
- partial:['Bukti masih sebagian, perlu uji lanjutan.','Separuh jalan — lanjutkan ya.'],
- notrun:['Belum dijalankan — ayo kita coba!','Ini masih antre untuk diuji.'],
- passList:['Semua Pass! Luar biasa! 🎆','Daftar hijau — kerja tim hebat! 🎇'],
- failList:['Masih ada yang Fail… huhu 😢','Beberapa belum lolos, kita benahi ya.'],
+ pass:['Mantap! TC ini Pass 🎉','Lolos! Kerja bagus 👍','Hijau! Aman ini.','Pass! Lanjut yang berikutnya.','Keren! Satu lagi lolos.','Sip, ini aman di-deliver.','Lanjut, performanya bagus!','Lolos tanpa drama 👏','Oke, kualitasnya mantap.','Hijau lagi — makin dekat selesai!','Pass! Kerja keras tim terbayar.','Bersih, tidak ada temuan 🙌'],
+ fail:['Maaf, yang ini masih Fail 🙏','Hmm, TC ini belum lolos.','Belum berhasil, tim kita perbaiki ya.','Yah, Fail. Jangan menyerah!','Catat ya, ini perlu diperbaiki.','Jangan patah semangat, kita fix bareng.','Ada yang perlu dibenahi di sini.','Fail dulu, nanti retest pasti hijau.','Belum lolos, tapi tim pasti bisa.','Tenang, ini bagian dari proses.','Kita temukan bug — itu bagus untuk diperbaiki!','Sabar, perbaiki lalu uji ulang ya.'],
+ hold:['TC ini Hold / Blocked dulu ya.','Ditahan dulu, menunggu perbaikan.','Masih diblokir, sabar ya.','Menunggu dependensi lain selesai.','Belum bisa lanjut, ada yang menghalangi.'],
+ partial:['Bukti masih sebagian, perlu uji lanjutan.','Separuh jalan — lanjutkan ya.','Hampir, tinggal lengkapi buktinya.','Baru sebagian terbukti, mari lengkapi.','Lumayan, sedikit lagi tuntas.'],
+ notrun:['Belum dijalankan — ayo kita coba!','Ini masih antre untuk diuji.','Belum diuji, giliranmu nih!','Masih kosong, yuk mulai uji.','Siap diuji kapan saja.','Ayo mulai, jangan ditunda ya.'],
+ passList:['Semua Pass! Luar biasa! 🎆','Daftar hijau — kerja tim hebat! 🎇','Bersih! Tidak ada yang merah 🎉','Semua hijau, mantap betul! ✨','Hebat, satu modul full Pass!','Sempurna! Lanjutkan ritmenya 🚀'],
+ failList:['Masih ada yang Fail… huhu 😢','Beberapa belum lolos, kita benahi ya.','Ada yang merah, yuk tuntaskan.','Masih ada PR, semangat benahi ya.','Jangan menyerah, perbaiki satu-satu.','Tim kita pasti bisa membereskan ini 💪'],
  help:['Ada kendala? Ketik saja, saya bantu cari.','Tenang, kita cari solusinya bersama 💪','Butuh bantuan? Rekomendasi Berca siap membantu.'],
  find:['Cari menu atau flow? Ketik kata kuncinya ya.','Saya bantu temukan yang Anda cari 🔎','Ketik apa saja, nanti saya arahkan.']
 };
@@ -205,8 +205,8 @@ window.MASCOT={
 };
 
 // ---------- visibilitas ----------
-function show(c){ctx=c;clearTimeout(hideT);w.classList.remove('off')}
-function hide(){ctx=null;w.classList.add('off')}
+function show(c){ctx=c;clearTimeout(hideT);w.classList.remove('off');try{document.body.classList.add('msc-on')}catch(e){}}
+function hide(){ctx=null;w.classList.add('off');try{document.body.classList.remove('msc-on')}catch(e){}}
 function anyVisible(){
  var sv=document.getElementById('sitov'),uv=document.getElementById('uatov'),fp=document.getElementById('findP'),hp=document.getElementById('helpP');
  if(sv&&getComputedStyle(sv).display!=='none')return 'sit';

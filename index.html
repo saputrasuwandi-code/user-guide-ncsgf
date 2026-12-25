@@ -85,7 +85,7 @@ document.getElementById('pf').addEventListener('submit',function(){
  else{er.textContent=!okE?'Email tidak terdaftar. Hubungi admin materi.':'Kata sandi salah.';card.classList.remove('shake');void card.offsetWidth;card.classList.add('shake')}
 });
 (function(){var t=document.getElementById('tgl'),b=document.getElementById('tb'),i=document.getElementById('tgi');if(t)t.onclick=function(){var open=b.style.display!=='none';b.style.display=open?'none':'block';i.textContent=open?'▸':'▾'}})();
-document.getElementById('openb').addEventListener('click',function(){window.open(CONFIG.GUIDE_URL,'_blank','noopener')});
+document.getElementById('openb').addEventListener('click',function(){try{localStorage.setItem('nexa_ticket',String(Date.now()))}catch(e){}window.open(CONFIG.GUIDE_URL,'_blank','noopener')});
 document.getElementById('findb').addEventListener('click',function(){location.href=CONFIG.FINDING_URL});
 var tm=document.getElementById('tmodal');document.getElementById('tlink').onclick=function(){tm.style.display='grid'};document.getElementById('mx').onclick=function(){tm.style.display='none'};tm.addEventListener('click',function(e){if(e.target===tm)tm.style.display='none'});
 </script>

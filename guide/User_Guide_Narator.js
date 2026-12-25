@@ -182,9 +182,8 @@ function init(){
   try{const VS=g('VSET'),v=VS&&VS[cur==='m'?'MP':'Core'];if(window.speechSynthesis&&v){const u=new SpeechSynthesisUtterance(txt);u.voice=v;u.lang=v.lang;u.rate=1;selfTTS=true;u.onend=u.onerror=()=>{selfTTS=false;setTimeout(()=>bub.classList.remove('on'),600)};speechSynthesis.speak(u);return true}}catch(e){}
   selfUntil=now()+showFor;return true}
  function greet(){const d=new Date(),h=d.getHours()+d.getMinutes()/60,dw=d.getDay();
-  if(h>=11.75&&h<13.25&&Math.random()<.3)return say('makan');
   if(dw===1&&Math.random()<.15)return say('senin');if(dw===5&&Math.random()<.15)return say('jumat');
-  return say(h>=21||h<4?'larut':h<10?'pagi':h<15?'siang':h<18?'sore':'malam')}
+  return say((h>=7&&h<11)?'pagi':(h>=11&&h<15.5)?'siang':(h>=15.5&&h<18)?'sore':'malam')}
  // ---------- ekspresi & gerak ----------
  function svgNow(){return SV[cur||'f']}
  function setEyes(s,ms){eyeState=s;['m','f'].forEach(k=>SV[k].querySelector('.neyes').innerHTML=eyes(s,k==='f'));if(ms){eyeLock=now()+ms;setTimeout(()=>{if(now()>=eyeLock&&!sleeping)setEyes('open')},ms+20)}}
@@ -262,14 +261,56 @@ function init(){
  let swapping=false;
  function place(want){cur=want;const side=want==='m'?'L':'R';w.classList.remove('L','R');w.classList.add(side);SV.m.classList.toggle('hide',want!=='m');SV.f.classList.toggle('hide',want!=='f');
   document.body.classList.toggle('nrt-L',side==='L');document.body.classList.toggle('nrt-R',side==='R');setEyes(sleeping?'closed':eyeState)}
+ // ===== sapaan per waktu di picker, istirahat siang, terbang saat idle 2 menit =====
+ PH.pagi=['Selamat pagi! Pagi yang cerah untuk belajar, yuk kita mulai.','Pagi! Sudah ngopi? Kita mulai pelan-pelan ya.','Semangat pagi! Ayo kita taklukkan flow hari ini.','Pagi yang cerah! Mari mulai dengan senyum.','Selamat pagi, semangat baru untuk belajar!'];
+ PH.siang=['Selamat siang! Semangat terus belajarnya ya.','Siang-siang pas untuk belajar sambil santai.','Halo, selamat siang! Lanjut lagi yuk.','Selamat siang! Tetap fokus, tapi santai saja.'];
+ PH.sore=['Selamat sore! Sambil menunggu senja, kita belajar sebentar ya.','Sore yang adem, pas untuk lanjut belajar.','Selamat sore! Sedikit lagi, semangat ya.'];
+ PH.malam=['Selamat malam! Terima kasih sudah meluangkan waktu belajar.','Malam-malam masih semangat, mantap!','Selamat malam! Pelan-pelan saja, yang penting paham.'];
+ PH.istirahat=['Sudah siang, break dulu yuk! Jangan lupa makan.','Waktunya istirahat siang. Saya makan bekal dulu ya, balik lagi nanti.','Jangan lupa break siang ya. Sampai jumpa jam satu!'];
+ function nrH(){const d=new Date();return d.getHours()+d.getMinutes()/60}
+ function inLunch(){const h=nrH();return h>=11.9833&&h<13}
+ function inEve(){const h=nrH();return h>=18&&h<18.5}
+ function inBreak(){return inLunch()||inEve()}
+ function onPicker(){return vis(document.getElementById('picker'))&&!inPlayer()}
+ const restBoard=document.createElement('div');restBoard.id='nrtRest';
+ restBoard.style.cssText='position:fixed;bottom:22px;z-index:60;display:none;background:#fff;border:2px solid #c99a3b;border-radius:10px;padding:8px 12px;font:700 12px Segoe UI,Arial,sans-serif;color:#7a5a12;box-shadow:0 6px 16px rgba(0,0,0,.2);max-width:170px;text-align:center';
+ document.body.appendChild(restBoard);
+ function positionBoard(){const side=(cur==='m'||!cur)?'L':'R';restBoard.style.left=side==='L'?'10px':'auto';restBoard.style.right=side==='R'?'10px':'auto';restBoard.innerHTML='🪧 Sedang istirahat<br><span style="font-weight:600;color:#9a7a2a">'+(inEve()?'kembali 18.30':'kembali jam 13.00')+'</span>'}
+ G.coffee=function(){setEyes('happy',1800);const c=document.createElement('div');c.textContent='☕';c.style.cssText='position:absolute;bottom:42px;left:20px;font-size:17px;z-index:2;pointer-events:none';box.appendChild(c);A('.narmR',[{transform:'rotate(0)'},{transform:'rotate(-72deg)'},{transform:'rotate(-72deg)'},{transform:'rotate(0)'}],{duration:1900});setMouth('o',1900);setTimeout(()=>{try{c.remove()}catch(x){}},2000)};
+ G.bread=function(){setEyes('happy',1800);const c=document.createElement('div');c.textContent='🥐';c.style.cssText='position:absolute;bottom:42px;left:22px;font-size:17px;z-index:2;pointer-events:none';box.appendChild(c);A('.narmL',[{transform:'rotate(0)'},{transform:'rotate(62deg)'},{transform:'rotate(62deg)'},{transform:'rotate(0)'}],{duration:1900});setMouth('o',1900);setTimeout(()=>{try{c.remove()}catch(x){}},2000)};
+ const EAT=['coffee','bread'];
+ function greetAct(){if(Math.random()<.6)setTimeout(()=>{try{G[R(EAT)]()}catch(e){}},1200)}
+ function flyAround(){if(hid||inBreak())return;const r=box.getBoundingClientRect();const cx=r.left+r.width/2,cy=r.top+r.height/2;const scx=innerWidth/2,scy=innerHeight*0.42,ex=Math.min(innerWidth*0.36,420),ey=Math.min(innerHeight*0.30,260);const N=12,pts=[];for(let k=0;k<=N;k++){const a=-Math.PI/2+2*Math.PI*k/N;pts.push({x:scx+Math.cos(a)*ex-cx,y:scy+Math.sin(a)*ey-cy})}
+  const veh=R(['rocket','heli','jet']),e=document.createElement('div');e.style.cssText='position:absolute;font-size:22px;z-index:2;pointer-events:none';
+  e.textContent=veh==='rocket'?'🚀':veh==='heli'?'🚁':'🔥';e.style.bottom=veh==='heli'?'88px':'4px';e.style.left=veh==='jet'?'-4px':'26px';box.appendChild(e);
+  setEyes('wide',7200);setMouth('smile',7200);
+  const kf=[{transform:'translate(0px,0px) rotate(0deg)'}];pts.forEach((p,i)=>{const nx=pts[(i+1)%pts.length],ang=Math.atan2(nx.y-p.y,nx.x-p.x)*180/Math.PI;kf.push({transform:'translate('+p.x.toFixed(0)+'px,'+p.y.toFixed(0)+'px) rotate('+(ang/6).toFixed(1)+'deg)'})});kf.push({transform:'translate(0px,0px) rotate(0deg)'});
+  const a1=box.animate(kf,{duration:7000,easing:'ease-in-out'});PA.push(a1);const a2=e.animate(kf,{duration:7000,easing:'ease-in-out'});PA.push(a2);
+  const done=()=>{try{e.remove()}catch(x){}};a1.onfinish=done;a1.oncancel=done;setTimeout(done,7300)}
+ window.NARATOR_FLY=flyAround;
+ function leaveForLunch(cb){say('istirahat',true);
+  fx('<g style="opacity:0"><text x="60" y="26" font-size="15" text-anchor="middle">⏰</text><animate attributeName="opacity" values="0;1;1;1;0" dur="1.7s"/></g>',1800);
+  A('.nfig',[{transform:'translateY(0)'},{transform:'translateY(-5px)'},{transform:'translateY(0)'},{transform:'translateY(-4px)'},{transform:'translateY(0)'}],{duration:1500});setEyes('wide',1500);
+  const bento=document.createElement('div');bento.textContent='🍱';bento.style.cssText='position:absolute;bottom:18px;left:26px;font-size:18px;z-index:2;pointer-events:none';box.appendChild(bento);
+  setTimeout(()=>{setEyes('happy',2400);setMouth('smile',2400);const dir=w.classList.contains('L')?-1:1,off=dir*Math.round(innerWidth*0.7),wf=[{transform:'translateX(0)'},{transform:'translateX('+off+'px)'}];
+   box.animate(wf,{duration:2300,easing:'ease-in'});bento.animate(wf,{duration:2300,easing:'ease-in'});A('.nbob',[0,1,2,3,4,5,6,7].map(k=>({transform:'translateY('+(k%2?-4:0)+'px)'})),{duration:2300});
+   setTimeout(()=>{try{bento.remove()}catch(x){}if(cb)cb()},2250)},1600)}
+ let breakPhase=null,wasBreak=false,lastWorkT=0,pickGreeted=false;
+ function nrBreakTick(t,working){const br=inBreak();if(working&&!br)lastWorkT=t;
+  if(br&&!wasBreak){if(inLunch()&&!hid&&(t-lastWorkT<1600)){breakPhase='leaving';leaveForLunch(()=>{breakPhase='resting'})}else{breakPhase='resting'}}
+  if(!br)breakPhase=null;wasBreak=br;
+  const show=(breakPhase==='resting');
+  if(show&&restBoard.style.display!=='block'){positionBoard();restBoard.style.display='block'}
+  else if(!show&&restBoard.style.display!=='none'){restBoard.style.display='none'}}
  function loop(t){
-  const s=slide(),self=selfSpeaking(),showable=!hid&&((inPlayer()&&!!s)||self);
+  const s=slide(),self=selfSpeaking();const working=!hid&&((inPlayer()&&!!s)||onPicker()||self);nrBreakTick(t,working);const showable=(breakPhase==='leaving')?!hid:(working&&breakPhase!=='resting');
   w.classList.toggle('off',!showable||swapping);back.style.display=(hid&&inPlayer())?'block':'none';
   document.body.classList.toggle('nrt-on',showable);back.style.left=cur==='m'||!cur?'10px':'auto';back.style.right=cur==='f'?'10px':'auto';
   if(showable){
    const want=s?(s.neg||s.app!=='MP'?'f':'m'):(cur||'f');
    if(cur===null)place(want);else if(want!==cur&&!swapping){swapping=true;w.classList.add('off');setTimeout(()=>{place(want);swapping=false;A('.nfig',[{transform:'translateY(18px) scale(.8)'},{transform:'translateY(-8px) scale(1.05)'},{transform:'translateY(0) scale(1)'}],{duration:520})},320)}
    if(s)tag.textContent=sleeping?'Zzz…':s.neg?'Negative test':(LAB[s.app]||'Narator');
+   if(onPicker()){tag.textContent='Narator';if(!pickGreeted){pickGreeted=true;setTimeout(()=>{greet();greetAct()},700)}}else if(inPlayer()){pickGreeted=false}
    const gs=guideSpeaking();if(gs&&self)stopSelf();
    const sp=gs||selfSpeaking();w.classList.toggle('talk',sp&&!sleeping);
    if(gs){lastSpeak=t;lastActive=t;wasSpeaking=true;if(sleeping)wake();if(playing){playing=false;stopPlay()}}
@@ -285,8 +326,7 @@ function init(){
    if(sleeping||sp){const H=S.querySelector('.nhead');if(H.style.transform)H.style.transform=''}
    // menganggur & tidur
    if(!sp&&inPlayer()){const idle=t-lastActive;
-    if(sleeping){if(t>peekAt){peek();peekAt=t+rnd(7e3,14e3)}}
-    else if(idle>60e3){if(!dozing)sleep()}
+    if(idle>120e3){playing=true;if(t>nextPlay){flyAround();nextPlay=t+rnd(9e3,14e3)}}
     else if(idle>30e3){if(!playing){playing=true;nextPlay=t;if(Math.random()<.22)setTimeout(()=>say('idle'),2500)}if(t>nextPlay){doPlay();nextPlay=t+rnd(6e3,10e3)}}
     else if(playing){playing=false;stopPlay()}}
   }

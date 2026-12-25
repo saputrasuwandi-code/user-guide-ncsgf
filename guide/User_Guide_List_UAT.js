@@ -16,6 +16,17 @@ function umeta(tc){return (window.UAT_META&&window.UAT_META[tc])||null}
 var METALOADED=false;
 function loadMeta(cb){if(window.UAT_META){METALOADED=true;if(cb)cb();return}if(loadMeta._l){loadMeta._q=loadMeta._q||[];if(cb)loadMeta._q.push(cb);return}loadMeta._l=true;var sc=document.createElement('script');sc.src='User_Guide_UAT_Meta.js?v=26d4';sc.onload=function(){METALOADED=true;if(cb)cb();(loadMeta._q||[]).forEach(function(f){f()});loadMeta._q=[]};sc.onerror=function(){sc.remove();METALOADED=true;if(cb)cb()};document.head.appendChild(sc)}
 function catColor(tc){var m=umeta(tc);var k=(m&&m.k)||'';if(/egat/i.test(k))return '#dc2626';if(/batas/i.test(k))return '#d97706';return '#1d4ed8'}
+var _ac=null;
+function playSendSound(){try{var AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;_ac=_ac||new AC();var ac=_ac;if(ac.state==='suspended')ac.resume();var t=ac.currentTime;
+ var dur=0.36,buf=ac.createBuffer(1,Math.floor(ac.sampleRate*dur),ac.sampleRate),d=buf.getChannelData(0);
+ for(var i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/d.length,1.4);
+ var src=ac.createBufferSource();src.buffer=buf;var bp=ac.createBiquadFilter();bp.type='bandpass';bp.frequency.setValueAtTime(500,t);bp.frequency.exponentialRampToValueAtTime(3200,t+dur);bp.Q.value=1.1;
+ var g=ac.createGain();g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(0.22,t+0.05);g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
+ src.connect(bp);bp.connect(g);g.connect(ac.destination);src.start(t);src.stop(t+dur);
+ var o=ac.createOscillator(),og=ac.createGain();o.type='sine';o.frequency.setValueAtTime(900,t+0.2);o.frequency.exponentialRampToValueAtTime(1600,t+0.34);og.gain.setValueAtTime(0.0001,t+0.2);og.gain.exponentialRampToValueAtTime(0.11,t+0.22);og.gain.exponentialRampToValueAtTime(0.0001,t+0.35);o.connect(og);og.connect(ac.destination);o.start(t+0.2);o.stop(t+0.36)}catch(e){}}
+function sendRocket(){try{var btn=document.getElementById('uiSub');var r=btn?btn.getBoundingClientRect():{left:innerWidth/2,width:0,top:innerHeight/2};var e=document.createElement('div');e.textContent='🚀';e.style.cssText='position:fixed;z-index:99;font-size:26px;pointer-events:none;left:'+(r.left+r.width/2-13)+'px;top:'+(r.top-6)+'px';document.body.appendChild(e);
+ e.animate([{transform:'translateY(0) rotate(-45deg)',opacity:1},{transform:'translateY(6px) rotate(-45deg)',opacity:1,offset:.12},{transform:'translateY(-'+(r.top+50)+'px) rotate(-45deg)',opacity:0}],{duration:1100,easing:'cubic-bezier(.4,0,.6,1)'});
+ setTimeout(function(){try{e.remove()}catch(x){}},1160)}catch(e){}}
 var $=function(id){return document.getElementById(id)};
 var MODS=[["MP","Mitra Portal (MP)"],["Core","Core Penjaminan"],["FMS","FMS (Keuangan)"],["E2E","End to End (MP–Core–FMS)"]];
 var FLOWS=["SB Konvensional","SB Syariah","CB Konvensional","CB Syariah","Klaim","Subrogasi","Non Penjaminan","Menu Master","Other"];
@@ -83,7 +94,7 @@ function list(){var q=Q.trim().toLowerCase(),h="";
 function soon(r){$("uatcsT").innerHTML='<b>'+esc(r[1])+'</b><br>'+esc(r[2])+'<br><br>Panduan interaktif untuk test case ini sedang disiapkan.';cs.style.display="flex";try{if(window.MASCOT)window.MASCOT.progress()}catch(e){}}
 /* playlist: susun layar guide yang dipakai TC menjadi satu flow sementara */
 function needNeg(T){return T.some(function(t){return t.a!==undefined})}
-function ensureNeg(cb){if(window.NEG_PACK){cb();return}var s=document.createElement("script");s.src="User_Guide_Negative.js?t="+Date.now();s.onload=function(){cb()};s.onerror=function(){s.remove();cb()};document.head.appendChild(s)}
+function ensureNeg(cb){if(window.NEG_PACK){cb();return}try{if(window.GUIDE_LOADING)window.GUIDE_LOADING(true,'Memuat modul negative test… sebentar ya 🙏')}catch(e){}var s=document.createElement("script");s.src="User_Guide_Negative.js?t="+Date.now();s.onload=function(){try{if(window.GUIDE_LOADING)window.GUIDE_LOADING(false)}catch(e){}cb()};s.onerror=function(){try{if(window.GUIDE_LOADING)window.GUIDE_LOADING(false)}catch(e){}s.remove();cb()};document.head.appendChild(s)}
 function open(r){var T=ok(r);if(!T.length){soon(r);return}if(needNeg(T))ensureNeg(function(){build(r,T)});else build(r,T)}
 function build(r,T){var slides=[],steps=[],roles={},apps={},last=null;
  T.forEach(function(t){var F=DATA.flows[fx(t.f)];if(!F)return;var base=F.base||F.slides,s=null;
@@ -165,6 +176,7 @@ function _buildInput(){
   if(!meEmail()){$("uiMsg").style.color='#dc2626';$("uiMsg").textContent='Anda belum login lewat portal, hasil tidak bisa disimpan atas nama Anda.';return}
   if(hv==='Fail'&&(!_shots||!_shots.length)){$("uiMsg").style.color='#dc2626';$("uiMsg").textContent='Hasil Fail wajib melampirkan minimal 1 screenshot/bukti.';return}
   var btn=$("uiSub");btn.disabled=true;btn.textContent='Mengirim\u2026';$("uiMsg").style.color='#475569';$("uiMsg").textContent='';
+  try{playSendSound();sendRocket()}catch(e){}
   var payload={action:'uat',tc:_curR[1],app:_curR[0],judul:_curR[2],hasil:hv,ket:$("uiKet").value||'',email:meEmail(),shots:_shots};
   fetch(ENDPOINT,{method:'POST',mode:'no-cors',body:JSON.stringify(payload)}).then(function(){
    setTimeout(function(){loadUat(function(){

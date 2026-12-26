@@ -648,7 +648,7 @@ function showPicker(sub){stopAll();if(sub===undefined)sub=(FL&&FL.group)||'';con
  const mm=$('mMaster');if(mm)mm.onclick=()=>showPicker('master');const ms=$('mSyariah');if(ms)ms.onclick=()=>showPicker('syariah');const mk=$('mKonv');if(mk)mk.onclick=()=>showPicker('konvensional');const mb=$('mBack');if(mb)mb.onclick=()=>showPicker('')}
 
 // ===== Negative test (satu file untuk semua flow: User_Guide_Negative.js di folder yang sama) =====
-const NEGF='User_Guide_Negative.js';
+const NEGF='User_Guide_Negative.js?v=27b';
 function negFile(){return FL?NEGF:null}
 let NEG_ON=false;try{NEG_ON=localStorage.getItem('guide_neg')==='1'}catch(e){}
 function negPack(){return FL&&window.NEG_PACK&&window.NEG_PACK[FL.id]}
@@ -756,7 +756,7 @@ setTimeout(function(){try{
 </script>
 <script>/* Modul SIT Lanjutan opsional: hanya tampil bila User_Guide_SIT_Lanjutan.js ada di folder yang sama */(function(){var s=document.createElement('script');s.src='User_Guide_SIT_Lanjutan.js';s.onerror=function(){s.remove()};document.head.appendChild(s)})();</script>
 <script>/* Modul Other opsional: hanya tampil bila User_Guide_Other.js ada di folder yang sama */(function(){var s=document.createElement('script');s.src='User_Guide_Other.js?v=27a';s.onerror=function(){s.remove()};document.head.appendChild(s)})();</script>
-<script>/* SIT list & Dashboard SIT opsional: hanya tampil bila User_Guide_SIT_List.js ada di folder yang sama */(function(){var s=document.createElement('script');s.src='User_Guide_SIT_List.js?v=27a';s.onerror=function(){s.remove()};document.head.appendChild(s)})();</script>
+<script>/* SIT list & Dashboard SIT opsional: hanya tampil bila User_Guide_SIT_List.js ada di folder yang sama */(function(){var s=document.createElement('script');s.src='User_Guide_SIT_List.js?v=27b';s.onerror=function(){s.remove()};document.head.appendChild(s)})();</script>
 <script>/* UAT list opsional: hanya tampil bila User_Guide_List_UAT.js ada di folder yang sama */(function(){var s=document.createElement('script');s.src='User_Guide_List_UAT.js?v=26d5';s.onerror=function(){s.remove()};document.head.appendChild(s)})();</script>
 <script>/* audio rekaman sapaan narator (seragam dgn narasi guide) */(function(){var s=document.createElement('script');s.src='User_Guide_Narator_Audio.js?v=26e3';s.onerror=function(){s.remove()};document.head.appendChild(s)})();</script>
 <script>/* audio rekaman maskot */(function(){var s=document.createElement('script');s.src='User_Guide_Mascot_Audio.js?v=26e3';s.onerror=function(){s.remove()};document.head.appendChild(s)})();</script>

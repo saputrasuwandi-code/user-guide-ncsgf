@@ -355,7 +355,7 @@ function plain(h){var d=document.createElement('div');d.innerHTML=h||'';return (
 var _focus=G('focusAct');
 window.focusAct=function(k,hover){if(!hover)NX.cur=k;return _focus(k,hover)};
 var _render=G('render');
-window.render=function(){NX.cur=-1;closePop();var r=_render.apply(this,arguments);try{afterRender()}catch(e){console.warn(e)}return r};
+window.render=function(){NX.cur=-1;closePop();if(NX.res&&NX.res.i!==G('i'))NX.res=null;NX.sp=null;var r=_render.apply(this,arguments);try{afterRender()}catch(e){console.warn(e)}return r};
 var _speak=G('speak');
 function loginOpen(){return !!document.querySelector('.login')}
 window.speak=function(s){
@@ -363,25 +363,42 @@ window.speak=function(s){
  if(!st.started)return _speak(s);
  /* (1) kartu "Login sebagai…" tampil & belum diputar → tunggu Mulai */
  if(loginOpen()&&!st.playing){G('vcancel')();NX.pend=true;return}
- var k0=0;if(NX.res&&NX.res.i===st.i&&st.S[st.i]===s){k0=NX.res.seg||0}NX.res=null;
- if(!k0)return _speak(s);
- return speakFrom(s,k0)};
-function speakFrom(s,k0){
+ var r=NX.res;NX.res=null;
+ if(r&&r.i===st.i&&st.S[st.i]===s)return speakFrom(s,r.seg||0,r.off||0,r.typ);
+ return speakFrom(s,0,0)};
+/* posisi bicara terakhir: segmen + detik audio / karakter TTS */
+function capture(){var st=P();var sp=NX.sp;if(!sp||sp.i!==st.i||sp.s!==st.S[st.i])return {i:st.i,seg:NX.cur>=0?NX.cur+1:0,off:0};
+ var off=0,typ=sp.typ;
+ if(typ==='au'){var A=G('AU');off=A?Math.max(0,(A.currentTime||0)-0.35):0}
+ else{off=sp.char||0;if(!sp.gotB&&sp.t0){var el=(performance.now()-sp.t0)/1000;off=Math.max(off,sp.cbase+Math.floor(el*12.5*(sp.rate||1)))}}
+ return {i:st.i,seg:sp.k,off:off,typ:typ}}
+function speakFrom(s,k0,off0,typ0){
  var vc=G('vcancel'),voiceOn=G('voiceOn');vc();if(!voiceOn())return;
  var tok=G('++spkToken');
  var segs=(s.vo&&s.vo.length)?s.vo:[s.narr].concat((s.acts||[]).map(function(a){return a.t}));
  var nA=(s.acts||[]).length;G('stopActs')();
  var AUV=G('AUV'),VOICES=G('VOICES')||[];var au=(AUV&&s.au&&s.au[AUV])||null;var tts=window.speechSynthesis&&VOICES.length;
  if(!au&&!tts)return;
- var play=function(k){if(tok!==G('spkToken'))return;
-  if(k>=segs.length){if(G('playing')){G('timer=setTimeout(()=>{const o=i;step(1);if(i===o)togglePlay(false)},900/SPD)')}return}
-  if(k>=1&&k<=nA)window.focusAct(k-1);
+ var curI=G('i');
+ var play=function(k,off){if(tok!==G('spkToken'))return;
+  if(k>=segs.length){NX.sp=null;if(G('playing')){G('timer=setTimeout(()=>{const o=i;step(1);if(i===o)togglePlay(false)},900/SPD)')}return}
+  if(k>=1&&k<=nA)window.focusAct(k-1);else if(k===0)NX.cur=-1;
   var src=au&&au[k];
   if(src){var A=G('AU');if(!A){A=new Audio();G('(function(a){AU=a})')(A)}A.onended=null;A.src=src;A.preservesPitch=true;A.playbackRate=G('VRATE[SPD]');
-   A.onended=function(){if(tok===G('spkToken'))setTimeout(function(){play(k+1)},220/G('SPD'))};A.play().catch(function(){if(tok===G('spkToken'))setTimeout(function(){play(k+1)},1200)})}
-  else if(tts){var us=G('spkChunks')(G('say')(segs[k]),s.app);us[us.length-1].onend=function(){if(tok===G('spkToken'))play(k+1)};us.forEach(function(u){speechSynthesis.speak(u)})}
-  else play(k+1)};
- play(k0)}
+   NX.sp={i:curI,s:s,k:k,typ:'au'};
+   A.onended=function(){if(tok===G('spkToken'))setTimeout(function(){play(k+1,0)},220/G('SPD'))};
+   var go=function(){if(off&&typ0!=='tts'){try{A.currentTime=off}catch(e){}}A.play().catch(function(){if(tok===G('spkToken'))setTimeout(function(){play(k+1,0)},1200)})};
+   if(off&&A.readyState<1){A.addEventListener('loadedmetadata',function f(){A.removeEventListener('loadedmetadata',f);go()})}else go()}
+  else if(tts){var full=G('say')(segs[k]);var start=0;
+   if(off&&typ0!=='au'&&off<full.length-3){start=full.lastIndexOf(' ',Math.min(off,full.length-1));if(start<0)start=0;else start+=1}
+   var txt=full.slice(start);var us=G('spkChunks')(txt,s.app);
+   NX.sp={i:curI,s:s,k:k,typ:'tts',char:start,cbase:start,gotB:false,t0:0,rate:(us[0]&&us[0].rate)||1};
+   var ptr=0;us.forEach(function(u){var ci=txt.indexOf(u.text,ptr);if(ci<0)ci=ptr;var base=start+ci;ptr=ci+u.text.length;
+    u.onstart=function(){if(NX.sp&&NX.sp.k===k){NX.sp.cbase=base;NX.sp.char=base;NX.sp.t0=performance.now();NX.sp.rate=u.rate||1}};
+    u.onboundary=function(e){if(NX.sp&&NX.sp.k===k&&typeof e.charIndex==='number'){NX.sp.char=base+e.charIndex;NX.sp.gotB=true}}});
+   us[us.length-1].onend=function(){if(tok===G('spkToken'))play(k+1,0)};us.forEach(function(u){speechSynthesis.speak(u)})}
+  else play(k+1,0)};
+ play(k0||0,off0||0)}
 /* (1) tombol Mulai pada kartu login = mulai memutar */
 var _showLogin=G('showLogin');
 window.showLogin=function(s,r){var out=_showLogin.apply(this,arguments);var b=document.querySelector('.login button');
@@ -389,14 +406,14 @@ window.showLogin=function(s,r){var out=_showLogin.apply(this,arguments);var b=do
  return out};
 /* jeda dengan titik lanjut */
 function pauseHere(){var st=P();if(!st.started)return;
- NX.res={i:st.i,seg:NX.cur>=0?NX.cur+1:0};
+ if(!NX.res)NX.res=capture();
  if(st.playing)G('togglePlay')(false);
  try{G('vcancel')();G('spkToken++')}catch(e){}
  try{var nb=document.querySelector('#nrt .nbub');if(nb&&!NX.tipOn)nb.classList.remove('on')}catch(e){}}
 NX.pause=pauseHere;
 var _toggle=G('togglePlay');
 window.togglePlay=function(v){var will=(v===undefined||v===null)?!G('playing'):v;
- if(!will&&G('playing')&&!NX.res){var st=P();NX.res={i:st.i,seg:NX.cur>=0?NX.cur+1:0}}
+ if(!will&&G('playing')&&!NX.res){NX.res=capture()}
  if(will){closePop();var l=document.querySelector('.login');if(l&&G('started'))l.remove()}
  return _toggle(v)};
 
@@ -491,11 +508,9 @@ var APRX=/approv|otorisasi|pemutus|persetujuan|grant the approval|legal review|k
 function apprKind(s){var fl=(P().FL||{}).id||'';var t=s.title+' '+plain(s.narr);if(!APRX.test(t))return null;
  if(/claim/.test(fl))return 'claim';if(/subro/.test(fl))return 'subro';if(s.app==='FMS')return 'fms';if(s.app==='MP')return 'mp';if(s.app==='Core'){var sy=/syariah/.test(fl);if(/^cb/.test(fl))return sy?'cbS':'cbK';return sy?'sbS':'sbK'}return null}
 function showApprPop(kind,el){var a=APPR[kind];pauseHere();popAt(el,'🏛 '+a.title,'Informasi jenjang & level approval',a.body,mascotTip(a.tip)?'':a.tip)}
-function flyBanner(kind){var a=APPR[kind],st=$i('stage');if(!st)return;st.querySelectorAll('.nxPlane').forEach(function(x){x.remove()});
- var p=document.createElement('div');p.className='nxPlane';p.title='Klik untuk detail jenjang approval';
- p.innerHTML='<div class="ban">📜 '+a.ban+'</div><div class="rope"></div><div class="pl">🛩️</div>';
- p.onclick=function(){showApprPop(kind,p)};st.appendChild(p);setTimeout(function(){p.remove()},16500)}
-
+function flyBanner(kind){var a=APPR[kind];nrtText('🏛 '+a.ban,Math.max(9000,a.ban.length*75))}
+function nrtText(txt,ms){try{var w=$i('nrt');if(!w||w.classList.contains('off'))return false;var b=w.querySelector('.nbub');if(!b)return false;
+ b.textContent=txt;b.style.maxWidth='300px';b.classList.add('on');NX.tipOn=true;clearTimeout(NX.tipT);NX.tipT=setTimeout(function(){b.classList.remove('on');b.style.maxWidth='';NX.tipOn=false},ms||8000);return true}catch(e){return false}}
 /* ---------- setelah render: tombol isian, approval, langit ---------- */
 function afterRender(){var st=P(),s=st.S&&st.S[st.i];if(!s)return;var fr=$i('frame'),stg=$i('stage');
  var b=$i('nxScr');if(!b){b=document.createElement('button');b.id='nxScr';b.onclick=function(){openScreen(b)}}

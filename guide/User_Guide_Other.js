@@ -31,4 +31,4 @@ var _sp=showPicker;showPicker=function(sub){if(sub===undefined)sub=(FL&&FL.group
 try{var p=document.getElementById("picker");if(p&&p.style.display!=="none"){var h=document.getElementById("home");if(!h||h.style.display==="none")showPicker("")}}catch(e){}
 }catch(e){console&&console.warn&&console.warn("Modul Other gagal dimuat",e)}})();
 
-/* Interaksi guide (pop up isian, approval, langit, momen spesial) */;(function(){if(window.NX_INTERAKSI_LOADER)return;window.NX_INTERAKSI_LOADER=1;var s=document.createElement('script');s.src='User_Guide_Interaksi.js?v=27a';s.onerror=function(){s.remove()};document.head.appendChild(s)})();
+/* Interaksi guide (pop up isian, approval, langit, momen spesial) */;(function(){if(window.NX_INTERAKSI_LOADER)return;window.NX_INTERAKSI_LOADER=1;var s=document.createElement('script');s.src='User_Guide_Interaksi.js?v=27b';s.onerror=function(){s.remove()};document.head.appendChild(s)})();

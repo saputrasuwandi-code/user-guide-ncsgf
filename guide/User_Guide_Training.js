@@ -146,7 +146,7 @@ var css=document.createElement("style");css.textContent=`
 .trn-resume .in:hover{background:#166534}
 /* sandbox */
 .trn-sb{display:flex;height:100%;min-height:0}
-.trn-left{flex:1 1 78%;min-width:0;display:flex;flex-direction:column;background:#eef2f7}
+.trn-left{flex:1 1 78%;min-width:0;display:flex;flex-direction:column;background:#eef2f7;position:relative}
 .trn-ltop{display:flex;gap:8px;align-items:center;padding:8px 12px;background:#fff;border-bottom:1px solid #e2e8f0;font-size:12px;flex:0 0 auto}
 .trn-ltop .u{flex:1;color:#64748b;font-weight:700}
 .trn-ltop .sim{font-size:10px;font-weight:800;background:#fef3c7;color:#92600c;border-radius:8px;padding:3px 8px}
@@ -241,6 +241,18 @@ var css=document.createElement("style");css.textContent=`
 .trn-toast{position:fixed;left:50%;top:20%;transform:translateX(-50%);z-index:2147483602;background:#15803d;color:#fff;padding:12px 20px;border-radius:14px;font-weight:800;box-shadow:0 10px 30px rgba(21,128,61,.4);display:none;text-align:center}
 .trn-toast.on{display:block;animation:trnpop2 .4s ease}
 @keyframes trnpop2{from{transform:translateX(-50%) scale(.7);opacity:0}to{transform:translateX(-50%) scale(1);opacity:1}}
+.trn-modal{position:absolute;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;background:rgba(8,20,36,.5);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);animation:trnfade .25s ease;padding:16px}
+@keyframes trnfade{from{opacity:0}to{opacity:1}}
+.trn-mcard{width:min(560px,96%);background:#fff;border-radius:18px;box-shadow:0 30px 80px rgba(0,0,0,.55);overflow:hidden;animation:trnmin .3s cubic-bezier(.2,.8,.2,1) both}
+@keyframes trnmin{from{opacity:0;transform:translateY(14px) scale(.96)}to{opacity:1;transform:none}}
+.trn-mcard .mh{background:linear-gradient(90deg,#0b3b6f,#1763b6);color:#fff;padding:15px 22px;font-weight:800;font-size:16px}
+.trn-mcard .mb{padding:18px 24px;font-size:13.5px;color:#334155;line-height:1.6}
+.trn-mcard .murl{display:flex;align-items:center;gap:8px;margin-top:12px;background:#f1f5f9;border:1px solid #e2e8f0;border-radius:10px;padding:10px 12px;font-size:12.5px;word-break:break-all}
+.trn-mcard .murl a{color:#1763b6;font-weight:700;text-decoration:none;font-family:ui-monospace,monospace}
+.trn-mcard .mf{padding:2px 24px 20px;text-align:right}
+.trn-mclose{background:#1763b6;color:#fff;border:0;border-radius:10px;padding:11px 26px;font:800 14px inherit;cursor:pointer}
+.trn-mclose:hover{background:#0f4f94}
+.trn-slash{position:absolute;height:3px;background:linear-gradient(90deg,transparent,#fff,#cdefff,#fff,transparent);box-shadow:0 0 16px 5px rgba(205,239,255,.95);z-index:61;pointer-events:none}
 @media(max-width:860px){.trn-sb{flex-direction:column}.trn-right{flex:1;max-width:none}.trn-left{flex:1}}
 `;document.head.appendChild(css);
 
@@ -313,7 +325,7 @@ function screensFor(step){var rs=RSTEPS()[step.no];if(rs)return rs;
  // fallback langkah 4–20: layar simulasi dari skrip guide
  return step.screens.map(function(sc){return {t:sc.t,mock:1,points:sc.p||[],ok:sc.ok,warn:sc.warn,action:"Tandai langkah ini selesai di aplikasi ✓"}});}
 
-function openSB(stepNo,scrIdx){var step=TRNF.steps.find(function(s){return s.no===stepNo});if(!step)return;
+function openSB(stepNo,scrIdx,silent){var step=TRNF.steps.find(function(s){return s.no===stepNo});if(!step)return;
  var scrs=screensFor(step);
  SB={step:step,scrs:scrs,scr:Math.min(scrIdx||0,scrs.length-1),vals:{},focus:null,ticks:{}};
  ST.last={step:stepNo,screen:SB.scr};persist();
@@ -323,6 +335,7 @@ function openSB(stepNo,scrIdx){var step=TRNF.steps.find(function(s){return s.no=
    <div class="trn-right" id="chiPanel"></div></div>`;
  body.querySelector("#sbBack").onclick=home;
  render();
+ if(!silent)trainingIntro(step);
 }
 function curScreen(){return SB.scrs[SB.scr]}
 function render(){renderLeft();renderChi();}
@@ -458,7 +471,7 @@ function completeStep(step,sc){var first=!ST.done[step.no];ST.done[step.no]=true
  var extra=sc&&sc.vals&&sc.vals.__tx?"":"";var num=SB.vals.__tx;
  showToast((first?"🎉 Langkah "+step.no+" selesai! (+10 XP)":"✓ Langkah "+step.no+" selesai")+(num?("\nNo. "+num):""));
  chiSay("🎉 Hebat! Anda menyelesaikan <b>Langkah "+step.no+"</b>."+(num?(" Nomor permohonan: <b>"+ESC(num)+"</b>."):"")+(step.no<TRNF.steps.length?" Lanjut ke langkah berikutnya?":" Seluruh alur selesai! 🏆"));
- setTimeout(function(){var nx=TRNF.steps.find(function(s){return s.no===step.no+1});if(nx)openSB(nx.no,0);else home();},1800);
+ setTimeout(function(){var nx=TRNF.steps.find(function(s){return s.no===step.no+1});if(nx)openSB(nx.no,0,true);else home();},1800);
 }
 function showToast(t){toast.innerHTML=ESC(t).replace(/\n/g,"<br>");toast.classList.add("on");setTimeout(function(){toast.classList.remove("on")},2000);}
 function thumbUp(){thumb.classList.remove("go");void thumb.offsetWidth;thumb.classList.add("go");}
@@ -467,6 +480,49 @@ function fireworks(){fx.classList.add("on");var cv=fx.querySelector("canvas"),W=
  function burst(x,y){for(var i=0;i<46;i++){var a=Math.random()*6.283,sp=2+Math.random()*5;ps.push({x:x,y:y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,life:1,c:cols[(Math.random()*cols.length)|0]})}}
  for(var i=0;i<5;i++)burst(W*(.2+Math.random()*.6),H*(.2+Math.random()*.4));var t0=Date.now();
  (function anim(){ctx.clearRect(0,0,W,H);var alive=false;ps.forEach(function(p){if(p.life<=0)return;alive=true;p.x+=p.vx;p.y+=p.vy;p.vy+=.08;p.vx*=.99;p.life-=.016;ctx.globalAlpha=Math.max(p.life,0);ctx.fillStyle=p.c;ctx.beginPath();ctx.arc(p.x,p.y,3,0,6.283);ctx.fill();});ctx.globalAlpha=1;if(Date.now()-t0<1500&&alive)requestAnimationFrame(anim);else fx.classList.remove("on");})();}
+
+/* ===== Popup mode latihan + efek belah samurai ===== */
+function trainingIntro(step){
+ var app=TRNF.apps[step.app];var left=body.querySelector(".trn-left");if(!left)return;
+ var m=document.createElement("div");m.className="trn-modal";
+ m.innerHTML='<div class="trn-mcard" id="trnMcard">'
+  +'<div class="mh">ℹ️ Mode Latihan — '+ESC(app.name)+'</div>'
+  +'<div class="mb">Halaman ini adalah <b>replika/simulasi</b> dari halaman aplikasi yang sebenarnya, dibuat khusus untuk latihan. Beberapa tampilan atau detail <b>mungkin sedikit berbeda</b> atau telah berubah dibanding aplikasi aslinya — anggap sebagai panduan, bukan salinan persis.<br><br>Jika Anda sudah familiar dengan alur dan penggunaannya, Anda dapat langsung mengakses aplikasi aslinya di:'
+  +'<div class="murl">🔗 <a href="'+ESC(app.url)+'" target="_blank" rel="noopener">'+ESC(app.url)+'</a></div></div>'
+  +'<div class="mf"><button class="trn-mclose" id="trnMclose">Tutup &amp; Mulai Latihan</button></div></div>';
+ left.appendChild(m);
+ m.querySelector("#trnMclose").onclick=function(){var card=m.querySelector("#trnMcard");samuraiSplit(card,m,function(){try{m.remove()}catch(e){}});};
+}
+function samuraiSplit(card,container,onDone){
+ var r=card.getBoundingClientRect(),cr=container.getBoundingClientRect();
+ var ox=r.left-cr.left,oy=r.top-cr.top;
+ var top=document.createElement("div"),bot=document.createElement("div");
+ [top,bot].forEach(function(h){h.style.cssText="position:absolute;left:"+ox+"px;top:"+oy+"px;width:"+r.width+"px;height:"+r.height+"px;overflow:hidden;z-index:60;will-change:transform,opacity";
+   var c=card.cloneNode(true);c.style.margin="0";c.style.animation="none";c.style.width=r.width+"px";c.style.boxShadow="0 30px 80px rgba(0,0,0,.55)";h.appendChild(c);container.appendChild(h);});
+ top.style.clipPath=top.style.webkitClipPath="polygon(0 0,100% 0,100% 42%,0 58%)";
+ bot.style.clipPath=bot.style.webkitClipPath="polygon(0 58%,100% 42%,100% 100%,0 100%)";
+ card.style.visibility="hidden";
+ var slash=document.createElement("div");slash.className="trn-slash";
+ slash.style.top=(oy+r.height*0.5)+"px";slash.style.left=(ox-r.width*0.12)+"px";slash.style.width=(r.width*1.24)+"px";
+ slash.style.transform="rotate(-9deg) scaleX(0)";slash.style.transformOrigin="center";container.appendChild(slash);
+ samuraiSound();
+ try{slash.animate([{transform:"rotate(-9deg) scaleX(0)",opacity:0},{transform:"rotate(-9deg) scaleX(1)",opacity:1,offset:.45},{transform:"rotate(-9deg) scaleX(1)",opacity:0}],{duration:430,easing:"ease-out"});}catch(e){}
+ setTimeout(function(){try{
+   top.animate([{transform:"translate(0,0) rotate(0)",opacity:1},{transform:"translate(-44px,-130%) rotate(-7deg)",opacity:0}],{duration:620,easing:"cubic-bezier(.4,0,.2,1)",fill:"forwards"});
+   bot.animate([{transform:"translate(0,0) rotate(0)",opacity:1},{transform:"translate(44px,130%) rotate(7deg)",opacity:0}],{duration:620,easing:"cubic-bezier(.4,0,.2,1)",fill:"forwards"});
+ }catch(e){}},170);
+ setTimeout(function(){try{top.remove();bot.remove();slash.remove()}catch(e){}if(onDone)onDone();},800);
+}
+function samuraiSound(){try{var AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;var ac=new AC(),t=ac.currentTime,dur=0.5;
+ var buf=ac.createBuffer(1,Math.floor(ac.sampleRate*dur),ac.sampleRate),d=buf.getChannelData(0);
+ for(var i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/d.length,2.2);
+ var src=ac.createBufferSource();src.buffer=buf;
+ var bp=ac.createBiquadFilter();bp.type="bandpass";bp.Q.value=7;bp.frequency.setValueAtTime(5200,t);bp.frequency.exponentialRampToValueAtTime(1100,t+0.42);
+ var g=ac.createGain();g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(0.5,t+0.008);g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
+ src.connect(bp);bp.connect(g);g.connect(ac.destination);src.start(t);src.stop(t+dur);
+ [3200,4300,5600].forEach(function(f){var o=ac.createOscillator();o.type="triangle";o.frequency.setValueAtTime(f,t);var og=ac.createGain();og.gain.setValueAtTime(0.0001,t);og.gain.exponentialRampToValueAtTime(0.12,t+0.015);og.gain.exponentialRampToValueAtTime(0.0001,t+0.5);o.connect(og);og.connect(ac.destination);o.start(t);o.stop(t+0.55);});
+ setTimeout(function(){try{ac.close()}catch(e){}},950);
+}catch(e){}}
 
 /* ===== Tombol nav "Training" (antara SIT & UAT) ===== */
 function navBar(){var p=document.getElementById("picker");if(!p)return;var hin=p.querySelector(".hin");if(!hin)return;

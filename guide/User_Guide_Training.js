@@ -324,12 +324,12 @@ var MODS={};
 function getMod(id){if(id=='sbsy')return TRNF_SBSY;if(!(id in MODS)){var meta={sb:['Surety Bond','Pengajuan Surety Bond end-to-end'],cb:['Customs Bond','Custom Bond via deposit agen'],claim:['Klaim','Pengajuan klaim end-to-end']}[id];MODS[id]=meta?genTRNF(id,meta[0],meta[1]):null;}return MODS[id];}
 function setModule(id){var m=getMod(id);if(!m){alert('Modul belum tersedia.');return;}TRNF=m;SB=null;try{[].forEach.call(body.querySelectorAll('.trn-mod'),function(e){e.classList.remove('sel')});}catch(e){}showFlow();}
 function showFlow(){var area=body.querySelector("#trnFlowArea");if(!area)return;var steps=TRNF.steps;
- var rows=steps.map(function(s){var rk=TRNF.roles[s.rk];return `<div class="trn-step${ST.done[s.no]?" ok":""}" data-step="${s.no}">
-   <div class="no">${ST.done[s.no]?"✓":s.no}</div><div class="tt"><b>${ESC(s.title)}</b><small>${ESC(rk?rk.name:s.actor)}</small></div>
+ var rows=steps.map(function(s){var rk=TRNF.roles[s.rk];return `<div class="trn-step${ST.done[TRNF.id+"_"+s.no]?" ok":""}" data-step="${s.no}">
+   <div class="no">${ST.done[TRNF.id+"_"+s.no]?"✓":s.no}</div><div class="tt"><b>${ESC(s.title)}</b><small>${ESC(rk?rk.name:s.actor)}</small></div>
    <span class="ap ap-${s.app}">${s.app}</span></div>`}).join("");
  area.innerHTML=`<div class="trn-sec-h">Alur ${ESC(TRNF.title)} — ${steps.length} langkah</div><div class="trn-steps">${rows}</div>`;
  area.querySelectorAll(".trn-step").forEach(function(e){e.onclick=function(){openSB(+e.dataset.step,0)}});
- if(ST.last){var s=steps.find(function(x){return x.no===ST.last.step});if(s){var r=document.createElement("div");r.className="trn-resume";
+ if(ST.last&&ST.last.mod===TRNF.id){var s=steps.find(function(x){return x.no===ST.last.step});if(s){var r=document.createElement("div");r.className="trn-resume";
    r.innerHTML=`<div class="in" id="trnResume">↩️ <div>Step terakhir yang dilakukan: <b>Langkah ${s.no} — ${ESC(s.title)}</b><br><small style="font-weight:600;opacity:.9">Klik untuk lanjut</small></div></div>`;
    body.querySelector(".trn-home").appendChild(r);r.querySelector("#trnResume").onclick=function(){openSB(ST.last.step,ST.last.screen||0)};}}
 }
@@ -345,7 +345,7 @@ function screensFor(step){if(TRNF.id=='sbsy'){var rs=RSTEPS()[step.no];if(rs)ret
 function openSB(stepNo,scrIdx,silent){var step=TRNF.steps.find(function(s){return s.no===stepNo});if(!step)return;
  var scrs=screensFor(step);
  SB={step:step,scrs:scrs,scr:Math.min(scrIdx||0,scrs.length-1),vals:{},focus:null,ticks:{}};
- ST.last={step:stepNo,screen:SB.scr};persist();
+ ST.last={mod:TRNF.id,step:stepNo,screen:SB.scr};persist();
  body.innerHTML=`<div class="trn-sb"><div class="trn-left">
    <div class="trn-ltop"><button id="sbBack">← Daftar</button><span class="u" id="sbApp"></span><span class="sim">LATIHAN · SIMULASI</span></div>
    <div class="trn-screen" id="sbScreen"></div></div>
@@ -425,8 +425,8 @@ function submitForm(sc){
  if(SB.scr>=SB.scrs.length-1){completeStep(SB.step,sc);}
  else{nextScreen();chiSay(sc.ok?rich(sc.ok):"Bagus! Lanjut ke bagian berikutnya 👍");}
 }
-function nextScreen(){if(SB.scr<SB.scrs.length-1){SB.scr++;SB.focus=null;ST.last={step:SB.step.no,screen:SB.scr};persist();render();}else{completeStep(SB.step,curScreen());}}
-function prevScreen(){if(SB.scr>0){SB.scr--;SB.focus=null;ST.last={step:SB.step.no,screen:SB.scr};persist();render();}}
+function nextScreen(){if(SB.scr<SB.scrs.length-1){SB.scr++;SB.focus=null;ST.last={mod:TRNF.id,step:SB.step.no,screen:SB.scr};persist();render();}else{completeStep(SB.step,curScreen());}}
+function prevScreen(){if(SB.scr>0){SB.scr--;SB.focus=null;ST.last={mod:TRNF.id,step:SB.step.no,screen:SB.scr};persist();render();}}
 
 /* ===== Panel Chi ===== */
 function renderChi(){var step=SB.step,sc=curScreen(),app=TRNF.apps[step.app],rk=TRNF.roles[step.rk],L=lvl();
@@ -484,7 +484,7 @@ function EMPTY(app){return ({MP:"Daftar kosong biasanya karena peran yang login 
  FMS:"Data FMS kosong biasanya karena invoice/pembayaran dari Core belum tersinkron, atau Organization bukan SYARIAH."}[app]||"")}
 
 /* ===== Selesai langkah + efek ===== */
-function completeStep(step,sc){var first=!ST.done[step.no];ST.done[step.no]=true;if(first)ST.xp+=10;persist();topbar();
+function completeStep(step,sc){var first=!ST.done[TRNF.id+"_"+step.no];ST.done[TRNF.id+"_"+step.no]=true;if(first)ST.xp+=10;persist();topbar();
  fireworks();thumbUp();
  var extra=sc&&sc.vals&&sc.vals.__tx?"":"";var num=SB.vals.__tx;
  showToast((first?"🎉 Langkah "+step.no+" selesai! (+10 XP)":"✓ Langkah "+step.no+" selesai")+(num?("\nNo. "+num):""));

@@ -8,9 +8,16 @@
 :root{--bl:#0b2a4a;--bl2:#15568f;--ac:#f6a81c}
 *{box-sizing:border-box}html,body{height:100%}
 body{margin:0;font-family:'Segoe UI',Arial,sans-serif;color:#eaf2fb;overflow:hidden}
-.bg{position:fixed;inset:0;z-index:0;background:linear-gradient(180deg,#a9d3f0 0%,#c3e0f3 45%,#dcecf7 100%)}
-.city{display:none}
-.scrim{position:fixed;inset:0;z-index:2;background:linear-gradient(180deg,rgba(9,28,46,.04),rgba(9,28,46,.1) 65%,rgba(9,28,46,.2))}
+.bg{position:fixed;inset:0;z-index:0;background:linear-gradient(180deg,#2f82cc 0%,#479ad8 26%,#73b2e2 52%,#a7d0ea 74%,#cbe3f1 100%)}
+.brand{position:fixed;left:0;right:0;top:5.5%;z-index:1;display:flex;flex-direction:column;align-items:center;gap:6px;pointer-events:none;text-shadow:0 2px 14px rgba(8,30,55,.35)}
+.brand svg{width:46px;height:46px;opacity:.96}
+.brand .bn{font-weight:800;font-size:26px;letter-spacing:.5px;color:rgba(255,255,255,.96)}
+.jkwm{position:fixed;left:0;right:0;top:38%;z-index:1;text-align:center;white-space:nowrap;pointer-events:none;
+ font-weight:800;font-size:clamp(46px,13vw,150px);letter-spacing:.04em;line-height:.9;
+ color:rgba(255,255,255,.16);text-shadow:0 3px 30px rgba(10,34,60,.12)}
+.city{position:fixed;left:0;right:0;bottom:0;height:40%;z-index:1;pointer-events:none;overflow:hidden}
+.city svg{position:absolute;bottom:0;left:0;width:100%;height:100%}
+.scrim{position:fixed;inset:0;z-index:2;pointer-events:none;background:radial-gradient(60% 46% at 50% 52%,rgba(7,24,44,.34),rgba(7,24,44,.12) 60%,transparent 82%),linear-gradient(180deg,rgba(9,28,46,.06),rgba(9,28,46,.04) 55%,rgba(9,28,46,.18))}
 .clouds{position:fixed;left:0;right:0;top:0;height:60%;z-index:2;pointer-events:none;overflow:hidden}
 .cloud{position:absolute;background:radial-gradient(ellipse at 50% 55%,rgba(255,255,255,.95),rgba(255,255,255,.55) 45%,transparent 72%);border-radius:50%;filter:blur(2px);opacity:.85;animation:cloud linear infinite}
 @keyframes cloud{from{transform:translateX(-30vw)}to{transform:translateX(130vw)}}
@@ -44,7 +51,10 @@ body{margin:0;font-family:'Segoe UI',Arial,sans-serif;color:#eaf2fb;overflow:hid
 .hi{font-size:12px;color:#d7e6f5}
 </style></head>
 <body data-fp="cb18ec00b8610684fa451ae676b0d76c">
-<div class="bg"></div><div class="city"></div><div class="clouds" id="clouds"></div><div class="scrim"></div><div class="wm" aria-hidden="true"></div>
+<div class="bg"></div>
+<div class="brand" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M12 18 Q32 12 32 21 L32 48 Q32 43 12 46 Z" fill="rgba(255,255,255,.95)"/><path d="M52 18 Q32 12 32 21 L32 48 Q32 43 52 46 Z" fill="rgba(255,255,255,.7)"/><rect x="30.7" y="20" width="2.6" height="28" rx="1" fill="#2f82cc"/></svg><div class="bn">Jamkrida</div></div>
+<div class="jkwm" aria-hidden="true">JAMKRIDA JAKARTA</div>
+<div class="city" id="city" aria-hidden="true"></div><div class="clouds" id="clouds"></div><div class="scrim"></div><div class="wm" aria-hidden="true"></div>
 <div class="center"><div class="card">
  <div id="lock">
   <div class="logo"><svg viewBox="0 0 24 24" fill="none"><path d="M7 10V7a5 5 0 0110 0v3" stroke="#0b2a4a" stroke-width="2.1" stroke-linecap="round"/><rect x="4.5" y="10" width="15" height="10.5" rx="3" fill="#0b2a4a"/><circle cx="12" cy="15" r="1.7" fill="#ffb52e"/><rect x="11.1" y="15.4" width="1.8" height="3.1" rx=".9" fill="#ffb52e"/></svg></div>
@@ -73,6 +83,24 @@ var TERMS='Materi ini (User Guide Interaktif SIT NCSGF) beserta seluruh kode, ra
 try{document.documentElement.dataset.fp=CONFIG.FP;console.log("%cMateri resmi NCSGF - FP "+CONFIG.FP,"color:#9cf")}catch(e){}
 (function(){var w=document.querySelector('.wm'),s='';for(var i=0;i<18;i++){s+='<b style="top:'+(i*6-3)+'%;left:'+((i%3)*34-6)+'%">RAHASIA · BERCA × JAMKRIDA · DILARANG MENYALIN</b>'}w.innerHTML=s})();
 (function(){var c=document.getElementById('clouds'),s='';var cfg=[[120,34,46,0],[90,55,60,-18],[150,22,40,-30],[70,68,52,-8],[110,12,66,-40]];for(var i=0;i<cfg.length;i++){var h=cfg[i][0],t=cfg[i][1],du=cfg[i][2],de=cfg[i][3];s+='<div class="cloud" style="width:'+(h*2.4)+'px;height:'+h+'px;top:'+t+'%;animation-duration:'+du+'s;animation-delay:'+de+'s"></div>'}c.innerHTML=s})();
+/* Skyline Jakarta mirip latar login Mitra Portal: dua lapis gedung + taman hijau */
+(function(){var W=1440,H=400,R=function(s){s=Math.sin(s)*1e4;return s-Math.floor(s)};
+ function layer(seed,base,top,col,win,wa){var g='<g>',x=-10,i=0;
+  while(x<W+10){var bw=24+R(seed+i*1.3)*54,bh=base+R(seed+i*2.7)*(top-base),y=H-bh;
+   g+='<rect x="'+x.toFixed(1)+'" y="'+y.toFixed(1)+'" width="'+(bw+1).toFixed(1)+'" height="'+bh.toFixed(1)+'" fill="'+col+'"/>';
+   if(win){for(var wy=y+8;wy<H-10;wy+=11){for(var wx=x+5;wx<x+bw-5;wx+=10){if(R(seed+wx*0.7+wy*1.9)>0.55)g+='<rect x="'+wx.toFixed(1)+'" y="'+wy.toFixed(1)+'" width="3.4" height="4.4" fill="rgba(255,236,180,'+wa+')"/>'}}}
+   x+=bw+2+R(seed+i)*5;i++}
+  return g+'</g>'}
+ var svg='<svg viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="none">'
+  +'<defs><linearGradient id="haze" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cfe3f1" stop-opacity="0"/><stop offset="1" stop-color="#9dc0dc" stop-opacity=".55"/></linearGradient></defs>'
+  +layer(2.1,70,150,'#8aa8c6',0,0)            /* lapis jauh, hazy */
+  +'<rect x="0" y="'+(H-170)+'" width="'+W+'" height="170" fill="url(#haze)"/>'
+  +layer(9.4,120,250,'#546f8d',1,'.85')        /* lapis tengah */
+  +layer(17.8,150,300,'#2f4a68',1,'.95')       /* lapis depan, gelap */
+  +'<rect x="0" y="'+(H-46)+'" width="'+W+'" height="46" fill="#38613f"/>'   /* taman/pohon */
+  +'<rect x="0" y="'+(H-46)+'" width="'+W+'" height="12" fill="#2f5236"/>'
+  +'</svg>';
+ document.getElementById('city').innerHTML=svg})();
 document.getElementById('tb').innerHTML=TERMS;document.getElementById('tb2').innerHTML=TERMS;
 function sha256(ascii){function r(v,a){return(v>>>a)|(v<<(32-a))}var mp=Math.pow,mw=mp(2,32),res='',words=[],abl=ascii.length*8,i,j;var h=sha256.h=sha256.h||[],k=sha256.k=sha256.k||[],pc=k.length,comp={};for(var c=2;pc<64;c++){if(!comp[c]){for(i=0;i<313;i+=c)comp[i]=c;h[pc]=(mp(c,.5)*mw)|0;k[pc++]=(mp(c,1/3)*mw)|0}}ascii+='\x80';while(ascii.length%64-56)ascii+='\x00';for(i=0;i<ascii.length;i++){j=ascii.charCodeAt(i);if(j>>8)return'';words[i>>2]|=j<<((3-i)%4)*8}words[words.length]=(abl/mw)|0;words[words.length]=abl;for(j=0;j<words.length;){var w=words.slice(j,j+=16),oh=h;h=h.slice(0,8);for(i=0;i<64;i++){var w15=w[i-15],w2=w[i-2],a=h[0],e=h[4],t1=h[7]+(r(e,6)^r(e,11)^r(e,25))+((e&h[5])^((~e)&h[6]))+k[i]+(w[i]=i<16?w[i]:(w[i-16]+(r(w15,7)^r(w15,18)^(w15>>>3))+w[i-7]+(r(w2,17)^r(w2,19)^(w2>>>10)))|0),t2=(r(a,2)^r(a,13)^r(a,22))+((a&h[1])^(a&h[2])^(h[1]&h[2]));h=[(t1+t2)|0].concat(h);h[4]=(h[4]+t1)|0}for(i=0;i<8;i++)h[i]=(h[i]+oh[i])|0}for(i=0;i<8;i++)for(j=3;j+1;j--){var b=(h[i]>>(j*8))&255;res+=((b<16)?0:'')+b.toString(16)}return res}
 var lock=document.getElementById('lock'),terms=document.getElementById('terms');

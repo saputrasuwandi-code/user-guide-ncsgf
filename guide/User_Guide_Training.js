@@ -151,11 +151,14 @@ var css=document.createElement("style");css.textContent=`
 .trn-ltop .u{flex:1;color:#64748b;font-weight:700}
 .trn-ltop .sim{font-size:10px;font-weight:800;background:#fef3c7;color:#92600c;border-radius:8px;padding:3px 8px}
 .trn-ltop button{border:1px solid #cbd5e1;background:#fff;border-radius:9px;padding:5px 10px;font:700 12px inherit;cursor:pointer}
-.trn-screen{flex:1;min-height:0;overflow:auto;padding:22px}
-.trn-card{max-width:620px;margin:0 auto;background:#fff;border:1px solid #d9e2ec;border-radius:14px;box-shadow:0 6px 22px rgba(16,42,74,.07);overflow:hidden}
-.trn-card .hd{background:linear-gradient(90deg,#0b3b6f,#1763b6);color:#fff;padding:12px 18px;font-weight:800}
-.trn-card .bd{padding:18px 20px}
-.trn-fld{margin-bottom:14px}
+.trn-screen{flex:1;min-height:0;overflow:auto;padding:0}
+.trn-page{min-height:100%;background:#fff;display:flex;flex-direction:column}
+.trn-phd{background:linear-gradient(90deg,#0b3b6f,#1763b6);color:#fff;padding:14px 28px;font-weight:800;font-size:16px}
+.trn-pbd{flex:1;padding:22px 28px}
+.trn-formgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px 26px;max-width:1000px}
+.trn-pfoot{padding:14px 28px;border-top:1px solid #e2e8f0;background:#fafbfc;display:flex;justify-content:flex-end;position:sticky;bottom:0}
+.trn-fld{margin-bottom:0}
+.trn-fld.full{grid-column:1 / -1}
 .trn-fld label{display:block;font-size:12.5px;font-weight:700;margin-bottom:5px;color:#334155}
 .trn-fld label .req{color:#dc2626}
 .trn-fld input,.trn-fld select,.trn-fld textarea{width:100%;box-sizing:border-box;border:1.5px solid #cbd5e1;border-radius:9px;padding:9px 11px;font:inherit;background:#fff;transition:.12s}
@@ -174,7 +177,8 @@ var css=document.createElement("style");css.textContent=`
 .trn-radio label.sel{border-color:#1763b6;background:#eff5ff;color:#1763b6}
 .trn-file{border:1.5px dashed #cbd5e1;border-radius:9px;padding:14px;text-align:center;color:#64748b;cursor:pointer;font-size:12.5px}
 .trn-file.ok{border-color:#22c55e;background:#f0fdf4;color:#15803d}
-.trn-submit{width:100%;border:0;background:#1763b6;color:#fff;border-radius:10px;padding:12px;font:800 14px inherit;cursor:pointer;margin-top:4px}
+.trn-submit{min-width:220px;border:0;background:#1763b6;color:#fff;border-radius:10px;padding:12px 24px;font:800 14px inherit;cursor:pointer}
+.trn-submit:hover:not(:disabled){background:#0f4f94}
 .trn-submit:disabled{background:#cbd5e1;color:#64748b;cursor:default}
 .trn-grid{width:100%;border-collapse:collapse;font-size:12.5px;margin:4px 0 14px}
 .trn-grid th,.trn-grid td{border:1px solid #e2e8f0;padding:8px 10px;text-align:left}
@@ -326,25 +330,23 @@ function render(){renderLeft();renderChi();}
 function renderLeft(){var step=SB.step,sc=curScreen(),app=TRNF.apps[step.app];
  body.querySelector("#sbApp").textContent=app.name+" — "+(sc.t||step.title);
  var host=body.querySelector("#sbScreen");
- if(sc.form){ host.innerHTML=`<div class="trn-card"><div class="hd">${ESC(sc.t)}</div><div class="bd" id="sbForm"></div></div>`;
+ if(sc.form){ host.innerHTML=`<div class="trn-page"><div class="trn-phd">${ESC(sc.t)}</div><div class="trn-pbd"><div class="trn-formgrid" id="sbForm"></div></div><div class="trn-pfoot"><button class="trn-submit" id="sbSubmit" disabled>${ESC(sc.submit||"Lanjut")}</button></div></div>`;
    renderForm(body.querySelector("#sbForm"),sc); }
  else { // mock / grid / action
    var inner="";
    if(sc.grid){inner+='<table class="trn-grid">'+sc.grid.map(function(r,i){var tag=i===0?"th":"td";return "<tr>"+r.map(function(c){return "<"+tag+">"+ESC(c)+"</"+tag+">"}).join("")+"</tr>"}).join("")+'</table>';}
    if(sc.empty){inner+='<div class="trn-emptybox">❓ <b>Kosong/berbeda?</b> '+ESC(sc.empty.why)+'</div>';}
    if(sc.points&&sc.points.length){inner+='<ul class="trn-mocklist">'+sc.points.map(function(p){return "<li>"+rich(p)+"</li>"}).join("")+'</ul>';}
-   inner+='<button class="trn-mockact" id="sbAct">'+ESC(sc.action||"Lanjut")+'</button>';
-   host.innerHTML=`<div class="trn-card"><div class="hd">${ESC(sc.t||step.title)}</div><div class="bd">${inner}</div></div>`;
+   host.innerHTML=`<div class="trn-page"><div class="trn-phd">${ESC(sc.t||step.title)}</div><div class="trn-pbd">${inner}</div><div class="trn-pfoot"><button class="trn-submit" id="sbAct">${ESC(sc.action||"Lanjut")}</button></div></div>`;
    body.querySelector("#sbAct").onclick=function(){nextScreen();};
  }
 }
 
 function renderForm(el,sc){var vals=SB.vals;
- el.innerHTML=sc.form.map(function(f){return fieldHTML(f,vals)}).join("")+
-   `<button class="trn-submit" id="sbSubmit" disabled>${ESC(sc.submit||"Lanjut")}</button>`;
+ el.innerHTML=sc.form.map(function(f){return fieldHTML(f,vals)}).join("");
  sc.form.forEach(function(f){wireField(el,f)});
  recalc(el,sc);refreshSubmit(el,sc);
- el.querySelector("#sbSubmit").onclick=function(){submitForm(sc);};
+ var sb=body.querySelector("#sbSubmit");if(sb)sb.onclick=function(){submitForm(sc);};
 }
 function fieldHTML(f,vals){var v=vals[f.id]!=null?vals[f.id]:"";var req=f.req?' <span class="req">*</span>':"";
  var inner="";
@@ -354,7 +356,8 @@ function fieldHTML(f,vals){var v=vals[f.id]!=null?vals[f.id]:"";var req=f.req?' 
  else if(f.type==="radio"){inner='<div class="trn-radio" data-f="'+f.id+'">'+(f.options||[]).map(function(o){return '<label class="'+(v===o?"sel":"")+'"><input type="radio" name="r_'+f.id+'" value="'+ESC(o)+'"'+(v===o?" checked":"")+'>'+ESC(o)+'</label>'}).join("")+'</div>';}
  else if(f.type==="file"){inner='<div class="trn-file'+(v?" ok":"")+'" data-f="'+f.id+'">'+(v?("📎 "+ESC(v)):"📎 Klik untuk pilih file (simulasi)")+'</div>';}
  else {var t=f.type==="password"?"password":(f.type==="number"?"number":(f.type==="date"?"date":"text"));inner='<input type="'+t+'" data-f="'+f.id+'" value="'+ESC(v)+'" placeholder="'+ESC(f.ex&&f.type!=="password"?f.ex:"")+'">';}
- return '<div class="trn-fld" data-fld="'+f.id+'"><label>'+ESC(f.label)+req+'</label>'+inner+'<div class="msg" id="msg_'+f.id+'"></div><span class="okmark">✓ sesuai</span></div>';
+ var full=(f.type==="textarea"||f.type==="file"||f.type==="radio")?" full":"";
+ return '<div class="trn-fld'+full+'" data-fld="'+f.id+'"><label>'+ESC(f.label)+req+'</label>'+inner+'<div class="msg" id="msg_'+f.id+'"></div><span class="okmark">✓ sesuai</span></div>';
 }
 function wireField(el,f){var fld=el.querySelector('[data-fld="'+f.id+'"]');if(!fld)return;
  function onFocus(){SB.focus=f.id;chiFocus(f);highlight(f.id);}
@@ -383,7 +386,7 @@ function validateField(el,f,strict){if(f.type==="readonly")return true;var fld=e
 }
 function recalc(el,sc){sc.form&&sc.form.forEach(function(f){if(f.type==="readonly"&&f.calc){var val=f.calc(SB.vals)||"";SB.vals[f.id]=val;var ro=el.querySelector("#ro_"+f.id);if(ro)ro.textContent=val||"—";}});}
 function allValid(sc){return sc.form.every(function(f){if(f.type==="readonly")return true;var v=SB.vals[f.id]||"";if(f.req&&(v===""||v==null))return false;if(f.validate&&f.validate(v,SB.vals))return false;return true;});}
-function refreshSubmit(el,sc){var b=el.querySelector("#sbSubmit");if(b)b.disabled=!allValid(sc);}
+function refreshSubmit(el,sc){var b=body.querySelector("#sbSubmit");if(b)b.disabled=!allValid(sc);}
 function highlight(id){var el=body.querySelector("#sbForm");if(!el)return;el.querySelectorAll(".trn-fld").forEach(function(x){x.classList.toggle("hl",SB.guided&&x.dataset.fld===id)});}
 
 function submitForm(sc){

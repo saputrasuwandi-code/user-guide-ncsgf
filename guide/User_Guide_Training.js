@@ -306,20 +306,28 @@ function home(){SB=null;var L=lvl();
   <div class="trn-sec-h">Modul</div>
   <div class="trn-mods">
    <div class="trn-mod act" id="modSbsy"><span class="tag a">AKTIF</span><h3>🛡️ Surety Bond Syariah</h3><small>Pengajuan end-to-end: MP → Core → FMS</small></div>
-   <div class="trn-mod soon"><span class="tag s">SEGERA</span><h3>Surety Bond Konvensional</h3><small>Menyusul setelah stabil</small></div>
-   <div class="trn-mod soon"><span class="tag s">SEGERA</span><h3>Customs Bond</h3><small>Menyusul</small></div>
-   <div class="trn-mod soon"><span class="tag s">SEGERA</span><h3>Klaim & Subrogasi</h3><small>Menyusul</small></div>
+   <div class="trn-mod act" id="modSb"><span class="tag a">AKTIF</span><h3>🛡️ Surety Bond</h3><small>Pengajuan end-to-end: MP → Core → FMS</small></div>
+   <div class="trn-mod act" id="modCb"><span class="tag a">AKTIF</span><h3>📦 Customs Bond</h3><small>Via deposit agen: MP → Core → FMS</small></div>
+   <div class="trn-mod act" id="modClaim"><span class="tag a">AKTIF</span><h3>📩 Klaim</h3><small>Pengajuan klaim: MP → Core → FMS</small></div>
   </div>
   <div id="trnFlowArea"></div></div>`;
  body.querySelector("#trnNameB").onclick=function(){ST.user=body.querySelector("#trnName").value.trim();persist();topbar();home();};
  body.querySelector("#trnName").addEventListener("keydown",function(e){if(e.key==="Enter")body.querySelector("#trnNameB").click()});
- body.querySelector("#modSbsy").onclick=showFlow;showFlow();
+ body.querySelector("#modSbsy").onclick=function(){setModule('sbsy')};
+ var _mc={modSb:'sb',modCb:'cb',modClaim:'claim'};Object.keys(_mc).forEach(function(mid){var el=body.querySelector('#'+mid);if(el)el.onclick=function(){setModule(_mc[mid])}});
+ showFlow();
 }
+var TRNF_SBSY=TRNF;
+function stripH(t){return String(t||"").replace(/<[^>]+>/g,"").replace(/&amp;/g,"&").replace(/&rarr;/g,"->").trim();}
+function genTRNF(flowId,title,sub){try{var D=(typeof DATA!=='undefined'?DATA:(window.DATA||null));if(!D||!D.flows)return null;var f=D.flows.filter(function(x){return x.id==flowId})[0];if(!f)return null;var byStep={};f.slides.forEach(function(sl){(byStep[sl.step]=byStep[sl.step]||[]).push(sl)});var steps=(f.steps||[]).map(function(st){return {no:st.no,title:st.title,app:st.app,actor:st.actor,ref:st.ref,screens:(byStep[st.no]||[]).map(function(sl){return {t:sl.title,img:sl.img,acts:sl.acts||[],p:(sl.acts||[]).map(function(a){return a.t}),ok:sl.ok,warn:sl.warn};})};});return {id:flowId,title:title,sub:sub||f.sub||"",apps:f.apps||TRNF.apps,roles:{},steps:steps};}catch(e){return null;}}
+var MODS={};
+function getMod(id){if(id=='sbsy')return TRNF_SBSY;if(!(id in MODS)){var meta={sb:['Surety Bond','Pengajuan Surety Bond end-to-end'],cb:['Customs Bond','Custom Bond via deposit agen'],claim:['Klaim','Pengajuan klaim end-to-end']}[id];MODS[id]=meta?genTRNF(id,meta[0],meta[1]):null;}return MODS[id];}
+function setModule(id){var m=getMod(id);if(!m){alert('Modul belum tersedia.');return;}TRNF=m;SB=null;try{[].forEach.call(body.querySelectorAll('.trn-mod'),function(e){e.classList.remove('sel')});}catch(e){}showFlow();}
 function showFlow(){var area=body.querySelector("#trnFlowArea");if(!area)return;var steps=TRNF.steps;
  var rows=steps.map(function(s){var rk=TRNF.roles[s.rk];return `<div class="trn-step${ST.done[s.no]?" ok":""}" data-step="${s.no}">
    <div class="no">${ST.done[s.no]?"✓":s.no}</div><div class="tt"><b>${ESC(s.title)}</b><small>${ESC(rk?rk.name:s.actor)}</small></div>
    <span class="ap ap-${s.app}">${s.app}</span></div>`}).join("");
- area.innerHTML=`<div class="trn-sec-h">Alur Surety Bond Syariah — ${steps.length} langkah</div><div class="trn-steps">${rows}</div>`;
+ area.innerHTML=`<div class="trn-sec-h">Alur ${ESC(TRNF.title)} — ${steps.length} langkah</div><div class="trn-steps">${rows}</div>`;
  area.querySelectorAll(".trn-step").forEach(function(e){e.onclick=function(){openSB(+e.dataset.step,0)}});
  if(ST.last){var s=steps.find(function(x){return x.no===ST.last.step});if(s){var r=document.createElement("div");r.className="trn-resume";
    r.innerHTML=`<div class="in" id="trnResume">↩️ <div>Step terakhir yang dilakukan: <b>Langkah ${s.no} — ${ESC(s.title)}</b><br><small style="font-weight:600;opacity:.9">Klik untuk lanjut</small></div></div>`;
@@ -330,7 +338,7 @@ function showFlow(){var area=body.querySelector("#trnFlowArea");if(!area)return;
 var GSHOT=null;
 function ensureGSHOT(){if(GSHOT)return;GSHOT={};try{var D=(typeof DATA!=='undefined'?DATA:(window.DATA||null));if(!D||!D.flows)return;var f=D.flows.filter(function(x){return x.id=='sb_syariah'})[0];if(!f)return;f.slides.forEach(function(sl){if(sl&&sl.title!=null&&GSHOT[sl.title]==null)GSHOT[sl.title]={img:sl.img,acts:sl.acts||[]};});}catch(e){}}
 function gshotHTML(sc){try{ensureGSHOT();var g=sc.img?{img:sc.img,acts:sc.acts||[]}:(GSHOT&&GSHOT[sc.t]);if(!g)return"";var D=(typeof DATA!=='undefined'?DATA:(window.DATA||null));var src=D&&D.img&&D.img[g.img];if(!src)return"";var boxes=(g.acts||[]).map(function(a,i){var b=(a&&a.b)||[45,45,10,10];return '<div class="trn-ghot" style="left:'+b[0]+'%;top:'+b[1]+'%;width:'+b[2]+'%;height:'+b[3]+'%"><span class="trn-gnum">'+(i+1)+'</span></div>';}).join("");return '<div class="trn-gstage"><div class="trn-gframe"><img src="'+src+'" alt="">'+boxes+'</div></div><div class="trn-gcap">Tampilan layar sebenarnya (dari panduan) · kotak = titik aksi</div>';}catch(e){return"";}}
-function screensFor(step){var rs=RSTEPS()[step.no];if(rs)return rs;
+function screensFor(step){if(TRNF.id=='sbsy'){var rs=RSTEPS()[step.no];if(rs)return rs;}
  // fallback langkah 4–20: layar simulasi dari skrip guide
  ensureGSHOT();return step.screens.map(function(sc){var g=(GSHOT&&GSHOT[sc.t])||{};return {t:sc.t,mock:1,img:g.img,acts:g.acts,points:sc.p||[],ok:sc.ok,warn:sc.warn,action:"Tandai langkah ini selesai di aplikasi ✓"}});}
 

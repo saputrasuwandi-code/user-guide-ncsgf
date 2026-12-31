@@ -108,6 +108,16 @@ var css=document.createElement("style");css.textContent=`
 .trn-fallback.on{display:flex}
 .trn-fallback .big{font-size:40px}
 .trn-fallback button{border:0;background:#1763b6;color:#fff;border-radius:12px;padding:12px 22px;font:800 15px inherit;cursor:pointer}
+.trn-launch{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;text-align:center;padding:30px;color:#334155;background:radial-gradient(circle at 50% 30%,#ffffff,#eef3f8)}
+.trn-launch .ic{font-size:54px}
+.trn-launch h3{margin:0;font-size:21px;color:#0f2a4a}
+.trn-launch p{max-width:450px;margin:0;color:#64748b;font-size:13px;line-height:1.55}
+.trn-launch button{border:0;background:#1763b6;color:#fff;border-radius:12px;padding:13px 26px;font:800 15px inherit;cursor:pointer;margin-top:6px;box-shadow:0 6px 18px rgba(23,99,182,.28)}
+.trn-launch button:hover{background:#0f4f94}
+.trn-launch small{color:#94a3b8;font-family:ui-monospace,monospace;font-size:11px}
+.trn-loading{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;color:#64748b;font-size:13px;background:#f8fafc;z-index:1}
+.trn-loading .sp{width:34px;height:34px;border:4px solid #d9e2ec;border-top-color:#1763b6;border-radius:50%;animation:trnspin .8s linear infinite}
+@keyframes trnspin{to{transform:rotate(360deg)}}
 /* Panel Chi */
 .trn-right{flex:0 0 22%;max-width:400px;min-width:300px;display:flex;flex-direction:column;background:#f7fafc;min-height:0}
 .chi-head{padding:12px 14px 8px;background:linear-gradient(160deg,#0b3b6f,#1763b6);color:#fff;position:relative}
@@ -283,38 +293,44 @@ function openSandbox(stepNo,scrIdx){
  sandbox={step:step,scr:scrIdx||0};
  ST.last={step:stepNo,screen:sandbox.scr};persist();
  var app=TRNF.apps[step.app];
+ var ICON={MP:"🏢",Core:"🗄️",FMS:"💰"};
+ // MP mengizinkan embed (iframe). Core & FMS mengunci embed (X-Frame-Options) → langsung launch-pad, instan, tanpa iframe.
+ var embed=(step.app==="MP");
  body.innerHTML=`<div class="trn-sb">
    <div class="trn-left">
      <div class="trn-ltop">
        <button class="sec" id="sbBack">← Daftar</button>
        <span class="u" id="sbUrl"></span>
-       <button id="sbReload">⟳ Muat ulang</button>
-       <button id="sbOpen">⧉ Jendela baru</button>
+       ${embed?'<button id="sbReload">⟳ Muat ulang</button>':''}
+       <button id="sbOpen">⧉ Buka di jendela baru</button>
      </div>
      <div class="trn-frame-wrap">
-       <iframe id="sbFrame" referrerpolicy="no-referrer"></iframe>
-       <div class="trn-fallback" id="sbFall">
-         <div class="big">🌐</div>
-         <div><b>${ESC(app.name)}</b> mungkin tidak bisa ditampilkan di dalam panel ini<br>(aplikasi enterprise sering memblokir embed, atau guide dibuka sebagai file lokal).</div>
-         <button id="sbOpen2">Buka ${ESC(app.name)} di jendela baru</button>
-         <small style="color:#94a3b8">Chi di kanan tetap menuntun Anda langkah demi langkah.</small>
-       </div>
+       ${embed
+        ? '<div class="trn-loading" id="sbLoad"><div class="sp"></div>Memuat '+ESC(app.name)+'…</div><iframe id="sbFrame" referrerpolicy="no-referrer"></iframe>'
+        : `<div class="trn-launch">
+             <div class="ic">${ICON[step.app]||"🌐"}</div>
+             <h3>${ESC(app.name)}</h3>
+             <p>Demi keamanan, aplikasi ini tidak bisa ditampilkan di dalam panel, jadi dibuka di <b>jendela terpisah</b>. Letakkan jendela itu berdampingan dengan panduan Chi di kanan.</p>
+             <button id="sbLaunch">⧉ Buka ${ESC(app.name)}</button>
+             <small>${ESC(app.url)}</small>
+             <small style="margin-top:8px">👉 Chi di kanan tetap menuntun Anda langkah demi langkah.</small>
+           </div>`}
      </div>
    </div>
    <div class="trn-right" id="chiPanel"></div>
  </div>`;
- var fr=body.querySelector("#sbFrame");
  body.querySelector("#sbUrl").textContent=app.url;
  function openNew(){window.open(app.url,"_blank","noopener")}
  body.querySelector("#sbOpen").onclick=openNew;
- body.querySelector("#sbOpen2").onclick=openNew;
- body.querySelector("#sbReload").onclick=function(){try{fr.src=app.url}catch(e){}};
  body.querySelector("#sbBack").onclick=home;
- // coba iframe + fallback: tampilkan tombol fallback setelah jeda bila tak termuat
- var fall=body.querySelector("#sbFall");
- try{fr.src=app.url;}catch(e){fall.classList.add("on");}
- var loaded=false;fr.addEventListener("load",function(){loaded=true;});
- setTimeout(function(){if(!loaded)fall.classList.add("on");},3500);
+ if(embed){
+   var fr=body.querySelector("#sbFrame"), ld=body.querySelector("#sbLoad");
+   fr.addEventListener("load",function(){if(ld)ld.style.display="none";});
+   var rl=body.querySelector("#sbReload"); if(rl)rl.onclick=function(){if(ld)ld.style.display="";try{fr.src=app.url}catch(e){}};
+   try{fr.src=app.url;}catch(e){if(ld)ld.style.display="none";}
+ }else{
+   var lb=body.querySelector("#sbLaunch"); if(lb)lb.onclick=openNew;
+ }
  renderChi();
 }
 

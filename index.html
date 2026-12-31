@@ -8,9 +8,9 @@
 :root{--bl:#0b2a4a;--bl2:#15568f;--ac:#f6a81c}
 *{box-sizing:border-box}html,body{height:100%}
 body{margin:0;font-family:'Segoe UI',Arial,sans-serif;color:#eaf2fb;overflow:hidden}
-.bg{position:fixed;inset:0;z-index:0;background:linear-gradient(180deg,#a9d3f0 0%,#cfe6f6 32%,#0b2a4a 100%)}
-.city{position:fixed;left:0;right:0;bottom:0;height:62%;z-index:1;background:url(bg_city.jpg) center bottom/cover no-repeat}
-.scrim{position:fixed;inset:0;z-index:2;background:linear-gradient(180deg,rgba(9,28,46,.18),rgba(9,28,46,.42) 60%,rgba(9,28,46,.72))}
+.bg{position:fixed;inset:0;z-index:0;background:linear-gradient(180deg,#a9d3f0 0%,#c3e0f3 45%,#dcecf7 100%)}
+.city{display:none}
+.scrim{position:fixed;inset:0;z-index:2;background:linear-gradient(180deg,rgba(9,28,46,.04),rgba(9,28,46,.1) 65%,rgba(9,28,46,.2))}
 .clouds{position:fixed;left:0;right:0;top:0;height:60%;z-index:2;pointer-events:none;overflow:hidden}
 .cloud{position:absolute;background:radial-gradient(ellipse at 50% 55%,rgba(255,255,255,.95),rgba(255,255,255,.55) 45%,transparent 72%);border-radius:50%;filter:blur(2px);opacity:.85;animation:cloud linear infinite}
 @keyframes cloud{from{transform:translateX(-30vw)}to{transform:translateX(130vw)}}

@@ -187,6 +187,12 @@ var css=document.createElement("style");css.textContent=`
 .trn-mockact{width:100%;border:0;background:#1763b6;color:#fff;border-radius:10px;padding:11px;font:800 13px inherit;cursor:pointer}
 .trn-mocklist{margin:0 0 14px;padding-left:18px;font-size:13px;color:#334155}
 .trn-mocklist li{margin:5px 0}
+.trn-gstage{width:100%;display:flex;justify-content:center;background:#0e1b2e;border-radius:8px;padding:10px;margin:0 0 12px}
+.trn-gframe{position:relative;max-width:100%;line-height:0;border-radius:6px;overflow:hidden;box-shadow:0 6px 20px rgba(0,0,0,.35)}
+.trn-gframe img{display:block;max-width:100%;height:auto}
+.trn-ghot{position:absolute;border:3px solid #1f5bd6;border-radius:4px;box-shadow:0 0 0 2px rgba(255,255,255,.55)}
+.trn-gnum{position:absolute;left:-11px;top:-11px;width:22px;height:22px;border-radius:50%;background:#e53935;color:#fff;font:700 12px/22px 'Segoe UI',Arial,sans-serif;text-align:center;box-shadow:0 1px 4px rgba(0,0,0,.4)}
+.trn-gcap{font-size:11px;color:#64748b;text-align:center;margin:-4px 0 10px}
 /* panel Chi */
 .trn-right{flex:0 0 22%;max-width:400px;min-width:300px;display:flex;flex-direction:column;background:#f7fafc;min-height:0;border-left:1px solid #cbd5e1}
 .chi-head{padding:12px 14px 8px;background:linear-gradient(160deg,#0b3b6f,#1763b6);color:#fff}
@@ -321,9 +327,12 @@ function showFlow(){var area=body.querySelector("#trnFlowArea");if(!area)return;
 }
 
 /* ===== Halaman 2 — Sandbox replika ===== */
+var GSHOT=null;
+function ensureGSHOT(){if(GSHOT)return;GSHOT={};try{var D=(typeof DATA!=='undefined'?DATA:(window.DATA||null));if(!D||!D.flows)return;var f=D.flows.filter(function(x){return x.id=='sb_syariah'})[0];if(!f)return;f.slides.forEach(function(sl){if(sl&&sl.title!=null&&GSHOT[sl.title]==null)GSHOT[sl.title]={img:sl.img,acts:sl.acts||[]};});}catch(e){}}
+function gshotHTML(sc){try{ensureGSHOT();var g=sc.img?{img:sc.img,acts:sc.acts||[]}:(GSHOT&&GSHOT[sc.t]);if(!g)return"";var D=(typeof DATA!=='undefined'?DATA:(window.DATA||null));var src=D&&D.img&&D.img[g.img];if(!src)return"";var boxes=(g.acts||[]).map(function(a,i){var b=(a&&a.b)||[45,45,10,10];return '<div class="trn-ghot" style="left:'+b[0]+'%;top:'+b[1]+'%;width:'+b[2]+'%;height:'+b[3]+'%"><span class="trn-gnum">'+(i+1)+'</span></div>';}).join("");return '<div class="trn-gstage"><div class="trn-gframe"><img src="'+src+'" alt="">'+boxes+'</div></div><div class="trn-gcap">Tampilan layar sebenarnya (dari panduan) · kotak = titik aksi</div>';}catch(e){return"";}}
 function screensFor(step){var rs=RSTEPS()[step.no];if(rs)return rs;
  // fallback langkah 4–20: layar simulasi dari skrip guide
- return step.screens.map(function(sc){return {t:sc.t,mock:1,points:sc.p||[],ok:sc.ok,warn:sc.warn,action:"Tandai langkah ini selesai di aplikasi ✓"}});}
+ ensureGSHOT();return step.screens.map(function(sc){var g=(GSHOT&&GSHOT[sc.t])||{};return {t:sc.t,mock:1,img:g.img,acts:g.acts,points:sc.p||[],ok:sc.ok,warn:sc.warn,action:"Tandai langkah ini selesai di aplikasi ✓"}});}
 
 function openSB(stepNo,scrIdx,silent){var step=TRNF.steps.find(function(s){return s.no===stepNo});if(!step)return;
  var scrs=screensFor(step);
@@ -347,6 +356,7 @@ function renderLeft(){var step=SB.step,sc=curScreen(),app=TRNF.apps[step.app];
    renderForm(body.querySelector("#sbForm"),sc); }
  else { // mock / grid / action
    var inner="";
+   inner+=gshotHTML(sc);
    if(sc.grid){inner+='<table class="trn-grid">'+sc.grid.map(function(r,i){var tag=i===0?"th":"td";return "<tr>"+r.map(function(c){return "<"+tag+">"+ESC(c)+"</"+tag+">"}).join("")+"</tr>"}).join("")+'</table>';}
    if(sc.empty){inner+='<div class="trn-emptybox">❓ <b>Kosong/berbeda?</b> '+ESC(sc.empty.why)+'</div>';}
    if(sc.points&&sc.points.length){inner+='<ul class="trn-mocklist">'+sc.points.map(function(p){return "<li>"+rich(p)+"</li>"}).join("")+'</ul>';}
